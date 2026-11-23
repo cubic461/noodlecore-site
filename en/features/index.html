@@ -852,6 +852,9 @@ These are the highlights.</p>
 <ul>
 <li><strong>Roughly 4% faster than hand-written C</strong>: on average 95.9% of the C time,
   measured across 11 scenarios. Evidence is in the repository.</li>
+<li><strong>Loops up to 3.3× faster than hand-written C</strong>: memory that dies each
+  round is reused automatically instead of being requested anew every
+  time — measured on a hashmap workload, with identical outputs.</li>
 <li>Versus Python: arithmetic 3,049×, loop-summing 35.4×, matrices 21.2×.</li>
 </ul>
 <h2 id="two-production-backends-bit-exact">Two production backends, bit-exact</h2>

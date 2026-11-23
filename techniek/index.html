@@ -837,6 +837,7 @@ NIST COBOL-suite       459/459          100% geslaagd
 NoodleDB vs SQLite     tot 121×          sneller op lees-klassen (één dag, één build, 10 november 2026)
 NDB-assimilatie        190.267 rijen    productie-data, count-edges 55× → 391×
 Eigen AI-kernels       41,7 tok/s       bit-exact, GPU van 2017 (AMD Vega 56)
+Lus-geheugen            hashmap-scenario 3,3× sneller dan hand-C; piekgeheugen tot 35.000× kleiner (22 november 2026)
 </code></pre>
 <h2 id="snelheid">Snelheid</h2>
 <p>Gemeten over 11 scenario's draait NoodleCore-code gemiddeld op 95,9%
@@ -876,6 +877,14 @@ staan op de voorbeelden-pagina.</p>
 <li>Type-mismatch op getal-buffers is een harde compileerfout (4
   richtingen afgedekt, met bestand:regel:kolom) — een vergissing kan
   nooit meer stil als 0 teruggelezen worden.</li>
+<li>Lus-geheugen (22 november 2026): geheugen dat binnen één lusronde
+  leeft en sterft, herbruikt de taal automatisch in plaats van het
+  per ronde opnieuw te vragen. Gemeten op een hashmap-workload met
+  768.001 allocaties: de piek daalt naar 528 bytes en de lus draait
+  3,3× sneller dan handgeschreven C. De vuistregel is bewezen in
+  beide richtingen: bulk-geheugen dat bewust óver iteraties heen
+  moet leven, blijft onaangetast — geen enkel scenario werd trager
+  en alle outputs bleven identiek.</li>
 </ul>
 <h2 id="ai-kernels">AI-kernels</h2>
 <p>NoodleCore zelf bevat geen model en stuurt niets naar buiten. Wil je

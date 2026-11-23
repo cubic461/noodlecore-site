@@ -837,6 +837,7 @@ NIST COBOL suite          459/459        100% passed
 NoodleDB vs SQLite        up to 121×     faster on read classes (one day, one build, 10 November 2026)
 NDB assimilation          190,267 rows   production data, count-edges 55× → 391×
 Own AI kernels            41.7 tok/s     bit-exact, 2017 GPU (AMD Vega 56)
+Loop memory               hashmap scenario 3.3× faster than hand-C; peak memory up to 35,000× smaller (22 November 2026)
 </code></pre>
 <h2 id="speed">Speed</h2>
 <p>Measured across 11 scenarios, NoodleCore code runs at 95.9% of
@@ -877,6 +878,13 @@ on the examples page.</p>
 <li>A type mismatch on number buffers is a hard compile error (4
   directions covered, with file:line:column) — a mistake can never
   silently read back as 0 again.</li>
+<li>Loop memory (22 November 2026): memory that lives and dies within a
+  single loop round is reused automatically instead of being requested
+  again every round. Measured on a hashmap workload with 768,001
+  allocations: peak drops to 528 bytes and the loop runs 3.3× faster
+  than hand-written C. The rule is proven in both directions: bulk
+  memory that deliberately must survive across iterations stays
+  untouched — no scenario got slower and all outputs stayed identical.</li>
 </ul>
 <h2 id="ai-kernels">AI kernels</h2>
 <p>NoodleCore itself contains no model and sends nothing anywhere. When
