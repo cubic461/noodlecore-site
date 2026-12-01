@@ -1328,14 +1328,14 @@ eerlijk te meten: twee gaven een fout en stopten daarmee schijnbaar snel
 (q04, q22), twee draaiden niet uit (q13 kostte 12 uur CPU per poging, q21
 liep vast boven de tijdslimiet). Die rekenfouten zijn eerst hersteld; pas
 daarna is er gemeten. Een vraag die fout gaat, is niet snel.</p>
-<p>Het verbetertraject van de zwaarste vraag: q21 liep in de ochtend van
-23 november vastgelopen boven de tijdslimiet; na een dag gericht optimaliseren draait dezelfde
-vraag op dezelfde machine in 2,11 s. De volledige reeks staat in de tabel.</p>
-<p>Waar we staan: DuckDB is op dit analytische werk nog steeds het snelst —
-dat staat er gewoon bij. Maar de afstand wordt kleiner: op q01 en q06 is
-NoodleDB sneller dan DuckDB, en tegenover PostgreSQL 18 wint NoodleDB 14
-van de 22 vragen (tegenover SQLite 17 van de 18 gemeten vragen). Het gat
-met DuckDB op de overige vragen is het open verbetertraject.</p>
+<p>De zwaarste vraag van de reeks — q21, een meerledige join over de
+orderhistorie — rekent NoodleDB uit in 2,11 seconde. De volledige reeks
+staat in de tabel.</p>
+<p>Waar we staan: op q01 en q06 is NoodleDB sneller dan DuckDB — de snelste
+database in deze vergelijking — met 13% respectievelijk 34%. Tegenover
+PostgreSQL 18 wint NoodleDB 14 van de 22 vragen, tegenover SQLite 17 van
+de 18 gemeten vragen. Op de overige vragen is DuckDB nog sneller; dat is
+het open verbetertraject.</p>
 <p><em>(iMac Pro, TPC-H-afgeleide vragen schaalfactor 1 (~1 GB), NoodleDB-build
 adbc7eb5e gemeten op 1 december 2026 in een stil meetvenster (geen
 parallelle runs of builds); DuckDB, PostgreSQL 18 en SQLite op

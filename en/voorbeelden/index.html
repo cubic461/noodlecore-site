@@ -1330,14 +1330,14 @@ therefore looked fast (Q04, Q22), two never finished (Q13 cost 12 hours
 of CPU per attempt, Q21 exceeded the time limit). Those defects were
 fixed first; only then was anything measured. A failing query is not
 fast.</p>
-<p>The improvement path of the heaviest question: on the morning of
-23 November Q21 exceeded the time limit; after a day of targeted
-optimisation the same question runs in 2.11 s on the same machine.</p>
-<p>Where we stand: DuckDB is still the fastest on this analytical work —
-we say so plainly. But the gap is closing: on q01 and q06 NoodleDB beats
-DuckDB, and against PostgreSQL 18 NoodleDB wins 14 of the 22 questions
-(against SQLite 17 of the 18 measured questions). The gap with DuckDB on
-the remaining questions is the open improvement path.</p>
+<p>The heaviest question of the series — q21, a multi-way join over the
+order history — NoodleDB computes in 2.11 seconds. The full series is in
+the table.</p>
+<p>Where we stand: on q01 and q06 NoodleDB is faster than DuckDB — the
+fastest database in this comparison — by 13% and 34% respectively.
+Against PostgreSQL 18 NoodleDB wins 14 of the 22 questions, against
+SQLite 17 of the 18 measured questions. On the remaining questions
+DuckDB is still faster; that is the open improvement path.</p>
 <p><em>(iMac Pro, TPC-H-derived questions scale factor 1 (~1 GB), NoodleDB build
 adbc7eb5e measured on 1 December 2026 in a quiet measurement window (no
 parallel runs or builds); DuckDB, PostgreSQL 18 and SQLite on
