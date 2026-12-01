@@ -1330,16 +1330,18 @@ liep vast boven de tijdslimiet). Die rekenfouten zijn eerst hersteld; pas
 daarna is er gemeten. Een vraag die fout gaat, is niet snel.</p>
 <p>Het verbetertraject van de zwaarste vraag: q21 liep in de ochtend van
 23 november vastgelopen boven de tijdslimiet; na een dag gericht optimaliseren draait dezelfde
-vraag op dezelfde machine in 2,67 s. De volledige reeks staat in de tabel.</p>
-<p>Waar we staan: DuckDB is op dit analytische werk nog duidelijk sneller —
-dat staat er gewoon bij. Tegenover PostgreSQL 18 en SQLite wint NoodleDB
-7 van de vergelijkbare vragen. Het gat met DuckDB is het open
-verbetertraject; deze tabel is de nulmeting daarvoor.</p>
+vraag op dezelfde machine in 2,11 s. De volledige reeks staat in de tabel.</p>
+<p>Waar we staan: DuckDB is op dit analytische werk nog steeds het snelst —
+dat staat er gewoon bij. Maar de afstand wordt kleiner: op q01 en q06 is
+NoodleDB sneller dan DuckDB, en tegenover PostgreSQL 18 wint NoodleDB 14
+van de 22 vragen (tegenover SQLite 17 van de 18 gemeten vragen). Het gat
+met DuckDB op de overige vragen is het open verbetertraject.</p>
 <p><em>(iMac Pro, TPC-H-afgeleide vragen schaalfactor 1 (~1 GB), NoodleDB-build
-98c8c39bb gemeten op 26 november 2026; DuckDB, PostgreSQL 18 en SQLite op
+adbc7eb5e gemeten op 1 december 2026 in een stil meetvenster (geen
+parallelle runs of builds); DuckDB, PostgreSQL 18 en SQLite op
 30 oktober 2026, zelfde machine, zelfde data; alle engines mediaan van 5 runs,
 uitkomst per vraag gecontroleerd tegen een onafhankelijk orakel; geen
-officiële TPC-benchmark. Belasting geen stil venster: parallelle meetrun en systeem-achtergrond actief; medianen conservatief.)</em></p>
+officiële TPC-benchmark.)</em></p>
 <table>
 <thead>
 <tr>
@@ -1353,154 +1355,154 @@ officiële TPC-benchmark. Belasting geen stil venster: parallelle meetrun en sys
 <tbody>
 <tr>
 <td>Q01</td>
-<td style="text-align: right;">948,11</td>
-<td style="text-align: right;"><strong>27,57</strong></td>
+<td style="text-align: right;"><strong>23,95</strong></td>
+<td style="text-align: right;">27,57</td>
 <td style="text-align: right;">2.254,45</td>
 <td style="text-align: right;">6.048,30</td>
 </tr>
 <tr>
 <td>Q02</td>
-<td style="text-align: right;">28,17</td>
+<td style="text-align: right;">34,08</td>
 <td style="text-align: right;"><strong>4,36</strong></td>
 <td style="text-align: right;">7,11</td>
 <td style="text-align: right;">379,90</td>
 </tr>
 <tr>
 <td>Q03</td>
-<td style="text-align: right;">1.075,14</td>
+<td style="text-align: right;">565,45</td>
 <td style="text-align: right;"><strong>25,89</strong></td>
 <td style="text-align: right;">488,81</td>
 <td style="text-align: right;">6.368,60</td>
 </tr>
 <tr>
 <td>Q04</td>
-<td style="text-align: right;">756,42</td>
+<td style="text-align: right;">701,18</td>
 <td style="text-align: right;"><strong>114,48</strong></td>
 <td style="text-align: right;">1.886,31</td>
 <td style="text-align: right;">4.958,30</td>
 </tr>
 <tr>
 <td>Q05</td>
-<td style="text-align: right;">782,70</td>
+<td style="text-align: right;">520,48</td>
 <td style="text-align: right;"><strong>3,23</strong></td>
 <td style="text-align: right;">9,79</td>
 <td style="text-align: right;">—</td>
 </tr>
 <tr>
 <td>Q06</td>
-<td style="text-align: right;">37,39</td>
-<td style="text-align: right;"><strong>10,41</strong></td>
+<td style="text-align: right;"><strong>6,91</strong></td>
+<td style="text-align: right;">10,41</td>
 <td style="text-align: right;">329,66</td>
 <td style="text-align: right;">887,70</td>
 </tr>
 <tr>
 <td>Q07</td>
-<td style="text-align: right;">809,08</td>
+<td style="text-align: right;">251,58</td>
 <td style="text-align: right;"><strong>16,03</strong></td>
 <td style="text-align: right;">293,71</td>
 <td style="text-align: right;">6.044,00</td>
 </tr>
 <tr>
 <td>Q08</td>
-<td style="text-align: right;">1.014,94</td>
+<td style="text-align: right;">636,56</td>
 <td style="text-align: right;"><strong>25,54</strong></td>
 <td style="text-align: right;">464,88</td>
 <td style="text-align: right;">5.574,00</td>
 </tr>
 <tr>
 <td>Q09</td>
-<td style="text-align: right;">21,50</td>
+<td style="text-align: right;">76,58</td>
 <td style="text-align: right;">16,63</td>
 <td style="text-align: right;"><strong>15,81</strong></td>
 <td style="text-align: right;">17,60</td>
 </tr>
 <tr>
 <td>Q10</td>
-<td style="text-align: right;">1.014,23</td>
+<td style="text-align: right;">633,69</td>
 <td style="text-align: right;"><strong>37,10</strong></td>
 <td style="text-align: right;">956,31</td>
 <td style="text-align: right;">1.978,00</td>
 </tr>
 <tr>
 <td>Q11</td>
-<td style="text-align: right;">33,68</td>
+<td style="text-align: right;">24,20</td>
 <td style="text-align: right;"><strong>5,43</strong></td>
 <td style="text-align: right;">28,44</td>
 <td style="text-align: right;">1.553,40</td>
 </tr>
 <tr>
 <td>Q12</td>
-<td style="text-align: right;">585,52</td>
+<td style="text-align: right;">417,26</td>
 <td style="text-align: right;"><strong>33,22</strong></td>
 <td style="text-align: right;">644,66</td>
 <td style="text-align: right;">1.834,30</td>
 </tr>
 <tr>
 <td>Q13</td>
-<td style="text-align: right;">76,62</td>
+<td style="text-align: right;">71,53</td>
 <td style="text-align: right;"><strong>18,59</strong></td>
 <td style="text-align: right;">114,44</td>
 <td style="text-align: right;">208,50</td>
 </tr>
 <tr>
 <td>Q14</td>
-<td style="text-align: right;">1.177,89</td>
+<td style="text-align: right;">546,25</td>
 <td style="text-align: right;"><strong>21,64</strong></td>
 <td style="text-align: right;">457,27</td>
 <td style="text-align: right;">2.852,60</td>
 </tr>
 <tr>
 <td>Q15</td>
-<td style="text-align: right;">1.007,95</td>
+<td style="text-align: right;">518,18</td>
 <td style="text-align: right;"><strong>23,65</strong></td>
 <td style="text-align: right;">658,99</td>
 <td style="text-align: right;">1.858,00</td>
 </tr>
 <tr>
 <td>Q16</td>
-<td style="text-align: right;">184,76</td>
+<td style="text-align: right;">20,50</td>
 <td style="text-align: right;"><strong>18,55</strong></td>
 <td style="text-align: right;">649,76</td>
 <td style="text-align: right;">698,80</td>
 </tr>
 <tr>
 <td>Q17</td>
-<td style="text-align: right;">1.845,59</td>
+<td style="text-align: right;">1.754,61</td>
 <td style="text-align: right;"><strong>21,83</strong></td>
 <td style="text-align: right;">3.085,13</td>
 <td style="text-align: right;">—</td>
 </tr>
 <tr>
 <td>Q18</td>
-<td style="text-align: right;">1.971,34</td>
+<td style="text-align: right;">1.432,89</td>
 <td style="text-align: right;"><strong>33,61</strong></td>
 <td style="text-align: right;">2.833,01</td>
 <td style="text-align: right;">4.192,08</td>
 </tr>
 <tr>
 <td>Q19</td>
-<td style="text-align: right;">402,67</td>
+<td style="text-align: right;">262,05</td>
 <td style="text-align: right;"><strong>15,72</strong></td>
 <td style="text-align: right;">388,97</td>
 <td style="text-align: right;">1.001,66</td>
 </tr>
 <tr>
 <td>Q20</td>
-<td style="text-align: right;">49,47</td>
+<td style="text-align: right;">46,73</td>
 <td style="text-align: right;"><strong>7,80</strong></td>
 <td style="text-align: right;">22,72</td>
 <td style="text-align: right;">—</td>
 </tr>
 <tr>
 <td>Q21</td>
-<td style="text-align: right;">2.666,08</td>
+<td style="text-align: right;">2.109,33</td>
 <td style="text-align: right;"><strong>87,52</strong></td>
 <td style="text-align: right;">663,25</td>
 <td style="text-align: right;">9.240,35</td>
 </tr>
 <tr>
 <td>Q22</td>
-<td style="text-align: right;">155,84</td>
+<td style="text-align: right;">46,02</td>
 <td style="text-align: right;"><strong>21,41</strong></td>
 <td style="text-align: right;">93,06</td>
 <td style="text-align: right;">—</td>
