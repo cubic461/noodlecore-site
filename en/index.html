@@ -903,8 +903,10 @@ had always belonged.</p>
 </div>
 <div class="nc-card">
 <h3 id="memory-safe">🛡️ Memory safe</h3>
-<p>The language manages memory for you. You never clean anything up,
-and you don't get memory errors. If your program works, its memory
+<p>In C you manage memory yourself, and that is where most security holes
+come from. In NoodleCore the compiler does that work for you:
+automatically. The language manages memory for you. You never clean
+anything up, and you don't get memory errors. If your program works, its memory
 is sound too. Even in long loops: memory that dies each round is
 reused right away — measured at up to 35,000× less peak memory.</p>
 </div>

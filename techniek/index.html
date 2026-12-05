@@ -571,6 +571,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#asyncawait-in-de-taal" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Async/await in de taal
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#database-in-de-taal-noodledb" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -763,6 +774,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#asyncawait-in-de-taal" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Async/await in de taal
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#database-in-de-taal-noodledb" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -838,6 +860,7 @@ NoodleDB vs SQLite     tot 121×          sneller op lees-klassen (één dag, é
 NDB-assimilatie        190.267 rijen    productie-data, count-edges tot 391× sneller
 Eigen AI-kernels       41,7 tok/s       bit-exact, GPU van 2017 (AMD Vega 56)
 Lus-geheugen            hashmap-scenario 3,3× sneller dan hand-C; piekgeheugen tot 35.000× kleiner (22 november 2026)
+Async/await             async fn + await bewezen; compiler vertaalt await naar een runtime-aanroep (eind november 2026)
 </code></pre>
 <h2 id="snelheid">Snelheid</h2>
 <p>Gemeten over 11 scenario's draait NoodleCore-code gemiddeld op 95,9%
@@ -855,6 +878,12 @@ in-process (dylib)      0,9 ms   (243×)
 Aangetoond met een fixed-point test — het criterium dat GCC hiervoor
 gebruikt. Sinds mei 2026 draait de compiler op deze manier; alle
 228/228 modules komen uit dit proces.</p>
+<h2 id="asyncawait-in-de-taal">Async/await in de taal</h2>
+<p>Sinds eind november 2026 horen <code>async fn</code> en <code>await</code> bij de taal. De
+compiler vertaalt <code>await</code> rechtstreeks naar een aanroep van de
+async-runtime; bewezen tot in de gegenereerde code, waar de aanroep
+met de juiste handtekening terugkomt. Andere async-vormen zoals
+<code>async with</code> zijn nog niet geïmplementeerd.</p>
 <h2 id="database-in-de-taal-noodledb">Database in de taal (NoodleDB)</h2>
 <p><code>SELECT</code> is een taalconstructie, geen externe server. Transacties,
 graph, vector-search en full-text zitten in dezelfde engine: geen

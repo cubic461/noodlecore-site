@@ -571,6 +571,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#asyncawait-in-the-language" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Async/await in the language
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#the-database-inside-the-language-noodledb" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -763,6 +774,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#asyncawait-in-the-language" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Async/await in the language
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#the-database-inside-the-language-noodledb" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -838,6 +860,7 @@ NoodleDB vs SQLite        up to 121×     faster on read classes (one day, one b
 NDB assimilation          190,267 rows   production data, count-edges up to 391× faster
 Own AI kernels            41.7 tok/s     bit-exact, 2017 GPU (AMD Vega 56)
 Loop memory               hashmap scenario 3.3× faster than hand-C; peak memory up to 35,000× smaller (22 November 2026)
+Async/await               async fn + await proven; compiler translates await into a runtime call (late November 2026)
 </code></pre>
 <h2 id="speed">Speed</h2>
 <p>Measured across 11 scenarios, NoodleCore code runs at 95.9% of
@@ -856,6 +879,12 @@ the CPU.</p>
 with a fixed-point test — the criterion GCC is held to. Since May
 2026 the compiler runs this way; all 228/228 modules come out of
 this process.</p>
+<h2 id="asyncawait-in-the-language">Async/await in the language</h2>
+<p>Since late November 2026, <code>async fn</code> and <code>await</code> are part of the
+language. The compiler translates <code>await</code> directly into a call to
+the async runtime; proven down to the generated code, where the call
+appears with the right signature. Other async forms such as
+<code>async with</code> are not implemented yet.</p>
 <h2 id="the-database-inside-the-language-noodledb">The database inside the language (NoodleDB)</h2>
 <p><code>SELECT</code> is a language construct, not an external server.
 Transactions, graph, vector search and full-text live in the same
