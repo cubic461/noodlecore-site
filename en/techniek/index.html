@@ -879,7 +879,7 @@ methodology are shared per claim on request. This page is for those
 who want the numbers; the homepage tells you what it does for you.</p>
 <h2 id="proof-not-promises">Proof, not promises</h2>
 <pre><code class="language-text">Language microbenchmarks  NC vs hand-C   95.9% of C's runtime (4% faster)
-C backend stdlib          240/240        100% compilable
+C backend stdlib          279/279        100% compilable
 LLVM backend stdlib       309/309        100%, bit-exact vs C backend (18/18)
 Self-hosting              proven         compiler compiles itself, 228/228 modules
 NIST COBOL suite          459/459        100% passed
@@ -929,7 +929,7 @@ on the examples page.</p>
 <li>User code never allocates or frees memory itself: the runtime
   handles allocation, growth and cleanup (Array Memory Model with
   length/capacity header).</li>
-<li>Proof: all 240 stdlib modules and the examples run without a
+<li>Proof: all 279 stdlib modules and the examples run without a
   single manual memory declaration.</li>
 <li>A type mismatch on number buffers is a hard compile error (4
   directions covered, with file:line:column) — a mistake can never
