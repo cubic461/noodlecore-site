@@ -43,6 +43,13 @@
         <xhtml:link rel="alternate" hreflang="en" href="https://noodlecore.io/en/features/"/>
     </url>
     <url>
+        <loc>https://noodlecore.io/geheugenveiligheid/</loc>
+        <lastmod>2026-12-20</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="nl" href="https://noodlecore.io/geheugenveiligheid/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://noodlecore.io/en/geheugenveiligheid/"/>
+    </url>
+    <url>
         <loc>https://noodlecore.io/logo/</loc>
         <lastmod>2026-12-20</lastmod>
         <changefreq>daily</changefreq>
@@ -76,6 +83,13 @@
         <changefreq>daily</changefreq>
         <xhtml:link rel="alternate" hreflang="nl" href="https://noodlecore.io/techniek/"/>
         <xhtml:link rel="alternate" hreflang="en" href="https://noodlecore.io/en/techniek/"/>
+    </url>
+    <url>
+        <loc>https://noodlecore.io/traag-script/</loc>
+        <lastmod>2026-12-20</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="nl" href="https://noodlecore.io/traag-script/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://noodlecore.io/en/traag-script/"/>
     </url>
     <url>
         <loc>https://noodlecore.io/voorbeelden/</loc>
@@ -141,6 +155,13 @@
         <xhtml:link rel="alternate" hreflang="nl" href="https://noodlecore.io/features/"/>
     </url>
     <url>
+        <loc>https://noodlecore.io/en/geheugenveiligheid/</loc>
+        <lastmod>2026-12-20</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="en" href="https://noodlecore.io/en/geheugenveiligheid/"/>
+        <xhtml:link rel="alternate" hreflang="nl" href="https://noodlecore.io/geheugenveiligheid/"/>
+    </url>
+    <url>
         <loc>https://noodlecore.io/en/logo/</loc>
         <lastmod>2026-12-20</lastmod>
         <changefreq>daily</changefreq>
@@ -174,6 +195,13 @@
         <changefreq>daily</changefreq>
         <xhtml:link rel="alternate" hreflang="en" href="https://noodlecore.io/en/techniek/"/>
         <xhtml:link rel="alternate" hreflang="nl" href="https://noodlecore.io/techniek/"/>
+    </url>
+    <url>
+        <loc>https://noodlecore.io/en/traag-script/</loc>
+        <lastmod>2026-12-20</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="en" href="https://noodlecore.io/en/traag-script/"/>
+        <xhtml:link rel="alternate" hreflang="nl" href="https://noodlecore.io/traag-script/"/>
     </url>
     <url>
         <loc>https://noodlecore.io/en/voorbeelden/</loc>
