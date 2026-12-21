@@ -962,7 +962,7 @@ cijfers wil zien; de homepage vertelt wat het voor jou doet.</p>
 <pre><code class="language-text">Taal-microbenchmarks   NC vs hand-C     95,9% van C-tijd (4% sneller)
 C-backend stdlib       279/279          100% compileerbaar
 LLVM-backend stdlib    279/279          100%, bit-exact vs C-backend (18/18)
-Self-hosting           bewezen          compiler compileert zichzelf, 228/228 modules
+Self-hosting           bewezen          compiler compileert zichzelf; vaste-punt bewezen (mei 2026)
 NIST COBOL-suite       459/459          100% geslaagd
 NoodleDB vs SQLite     tot 121×          sneller op lees-klassen (één dag, één build, 10 november 2026)
 NDB-assimilatie        190.267 rijen    productie-data, count-edges tot 391× sneller
@@ -984,8 +984,8 @@ in-process (dylib)      0,9 ms   (243×)
 <h2 id="zelfcompilerend-self-hosting">Zelfcompilerend (self-hosting)</h2>
 <p>De compiler is geschreven in NoodleCore en compileert zichzelf.
 Aangetoond met een fixed-point test — het criterium dat GCC hiervoor
-gebruikt. Sinds mei 2026 draait de compiler op deze manier; alle
-228/228 modules komen uit dit proces.</p>
+gebruikt. Sinds mei 2026 is dit bewezen. De compiler-onderdelen
+compileren vandaag mee in de 279/279 stdlib-suite van de CI.</p>
 <h2 id="asyncawait-in-de-taal">Async/await in de taal</h2>
 <p>Sinds eind november 2026 horen <code>async fn</code> en <code>await</code> bij de taal. De
 compiler vertaalt <code>await</code> rechtstreeks naar een aanroep van de
