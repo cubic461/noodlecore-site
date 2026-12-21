@@ -80,7 +80,7 @@
     <div data-md-component="skip">
       
         
-        <a href="#your-script-same-codethe-speed-of-c" class="md-skip">
+        <a href="#from-python-slow-to-c-fastchoose-how-far-you-go" class="md-skip">
           Skip to content
         </a>
       
@@ -427,10 +427,10 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#nothing-to-rewrite" class="md-nav__link">
+  <a href="#path-1-python-stays" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Nothing to rewrite.
+        Path 1 — Python stays.
       
     </span>
   </a>
@@ -438,10 +438,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#python-stays" class="md-nav__link">
+  <a href="#path-2-full-replacement" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Python stays.
+        Path 2 — Full replacement.
       
     </span>
   </a>
@@ -460,10 +460,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#what-not-to-expect" class="md-nav__link">
+  <a href="#what-you-cant-count-on" class="md-nav__link">
     <span class="md-ellipsis">
       
-        What not to expect
+        What you can't count on
       
     </span>
   </a>
@@ -802,10 +802,10 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#nothing-to-rewrite" class="md-nav__link">
+  <a href="#path-1-python-stays" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Nothing to rewrite.
+        Path 1 — Python stays.
       
     </span>
   </a>
@@ -813,10 +813,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#python-stays" class="md-nav__link">
+  <a href="#path-2-full-replacement" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Python stays.
+        Path 2 — Full replacement.
       
     </span>
   </a>
@@ -835,10 +835,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#what-not-to-expect" class="md-nav__link">
+  <a href="#what-you-cant-count-on" class="md-nav__link">
     <span class="md-ellipsis">
       
-        What not to expect
+        What you can't count on
       
     </span>
   </a>
@@ -869,21 +869,25 @@
 
 <div class="nc-hero">
 <p><span class="nc-tag">For anyone with a slow Python script</span></p>
-<h1 id="your-script-same-codethe-speed-of-c">Your script. Same code.<br><span class="nc-l2">The speed of C.</span></h1>
-<p><span class="nc-hero-copy">Your Python stays Python.<br>
-NoodleCore makes it fast.<br>
-Nothing to rewrite, nothing to throw away.</span></p>
+<h1 id="from-python-slow-to-c-fastchoose-how-far-you-go">From Python-slow to C-fast.<br><span class="nc-l2">Choose how far you go.</span></h1>
+<p><span class="nc-hero-copy">Either keep your Python and replace only the slow core,<br>
+or replace the whole script with NoodleCore.<br>
+Both roads run at the speed of C.</span></p>
 </div>
 <div class="nc-cards">
 <div class="nc-card">
-<h3 id="nothing-to-rewrite">Nothing to rewrite.</h3>
-<p>NoodleCore speeds up your existing Python from the inside, with
-<code>noodle run</code>. Your code stays exactly as it is.</p>
+<h3 id="path-1-python-stays">Path 1 — Python stays.</h3>
+<p>Your slow function becomes a NoodleCore module, compiled to
+a dylib. Your Python program loads it via ctypes and calls it
+like any other function. Measured: 243× faster than the Python
+version, in-process.</p>
 </div>
 <div class="nc-card">
-<h3 id="python-stays">Python stays.</h3>
-<p>NoodleCore comes alongside, not as a replacement. Whatever is already
-fast, it leaves alone.</p>
+<h3 id="path-2-full-replacement">Path 2 — Full replacement.</h3>
+<p>Write the language that feels like Python but compiles to C.
+Your whole script becomes a native binary. No interpreter, no
+Python needed at runtime. The end of the journey: 95.9% of the
+speed of hand-written C.</p>
 </div>
 <div class="nc-card">
 <h3 id="you-can-measure-it-yourself">You can measure it yourself.</h3>
@@ -895,19 +899,19 @@ fast, it leaves alone.</p>
 
 ```text
 hot loop in Python     217 ms
-same loop via NC        34 ms    (6.4x)
-in-process (dylib)      0.9 ms   (243x)
+same loop via NC        34 ms    (6.4×)
+in-process (dylib)      0.9 ms   (243×)
 ```
 
-Across 11 scenarios, NoodleCore code runs at 95.9% of hand-written
-C's time on average. The full tables are on the
+Over 11 scenarios, NoodleCore code runs on average at 95.9% of
+hand-written C time. Full tables on the
 [tech page](techniek.en.md#speed).
 </code></pre>
-<h2 id="what-not-to-expect">What not to expect</h2>
-<p>Does your script wait on the network or the disk? That waiting time
-stays. Is your number crunching already in C, as with NumPy? Then the gain
-is small. And a one-off half-second script isn't worth the compile time.
-The full list is on the <a href="../features/">language features page</a>.</p>
+<h2 id="what-you-cant-count-on">What you can't count on</h2>
+<p>Waiting on the network or disk? That wait stays. Is your compute
+already in C, like NumPy? Then the gain is small. And a one-off
+half-second script isn't worth the compile time.
+The full list is on the <a href="../features/">features page</a>.</p>
 <p><span class="nc-cta" markdown>
 <a href="../download/">Download →</a>
 <a href="../voorbeelden/">Open the examples →</a>

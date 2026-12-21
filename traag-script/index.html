@@ -80,7 +80,7 @@
     <div data-md-component="skip">
       
         
-        <a href="#je-script-dezelfde-codede-snelheid-van-c" class="md-skip">
+        <a href="#van-python-traag-naar-c-snelkies-zelf-hoe-ver-je-gaat" class="md-skip">
           Ga naar inhoud
         </a>
       
@@ -427,10 +427,10 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#niets-herschrijven" class="md-nav__link">
+  <a href="#weg-1-python-blijft" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Niets herschrijven.
+        Weg 1 — Python blijft.
       
     </span>
   </a>
@@ -438,10 +438,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#python-blijft" class="md-nav__link">
+  <a href="#weg-2-volledig-vervangen" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Python blijft.
+        Weg 2 — Volledig vervangen.
       
     </span>
   </a>
@@ -802,10 +802,10 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#niets-herschrijven" class="md-nav__link">
+  <a href="#weg-1-python-blijft" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Niets herschrijven.
+        Weg 1 — Python blijft.
       
     </span>
   </a>
@@ -813,10 +813,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#python-blijft" class="md-nav__link">
+  <a href="#weg-2-volledig-vervangen" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Python blijft.
+        Weg 2 — Volledig vervangen.
       
     </span>
   </a>
@@ -869,21 +869,25 @@
 
 <div class="nc-hero">
 <p><span class="nc-tag">Voor wie een traag Python-script heeft</span></p>
-<h1 id="je-script-dezelfde-codede-snelheid-van-c">Je script. Dezelfde code.<br><span class="nc-l2">De snelheid van C.</span></h1>
-<p><span class="nc-hero-copy">Je Python blijft gewoon Python.<br>
-NoodleCore maakt het snel.<br>
-Niets herschrijven, niets weggooien.</span></p>
+<h1 id="van-python-traag-naar-c-snelkies-zelf-hoe-ver-je-gaat">Van Python-traag naar C-snel.<br><span class="nc-l2">Kies zelf hoe ver je gaat.</span></h1>
+<p><span class="nc-hero-copy">Of je Python laat staan en alleen de trage kern vervangt,<br>
+of je script volledig vervangt door NoodleCore.<br>
+Beide wegen draaien op de snelheid van C.</span></p>
 </div>
 <div class="nc-cards">
 <div class="nc-card">
-<h3 id="niets-herschrijven">Niets herschrijven.</h3>
-<p>NoodleCore versnelt je bestaande Python van binnenuit, met
-<code>noodle run</code>. Je code blijft staan zoals hij is.</p>
+<h3 id="weg-1-python-blijft">Weg 1 — Python blijft.</h3>
+<p>Je trage functie wordt een NoodleCore-module, gecompileerd naar
+een dylib. Je Python-programma laadt hem via ctypes en roept hem
+aan als gewone functie. Gemeten: 243× sneller dan de Python-versie,
+in-process.</p>
 </div>
 <div class="nc-card">
-<h3 id="python-blijft">Python blijft.</h3>
-<p>NoodleCore komt erbij, niet in de plaats. Wat al snel is, laat het
-met rust.</p>
+<h3 id="weg-2-volledig-vervangen">Weg 2 — Volledig vervangen.</h3>
+<p>Schrijf de taal die aanvoelt als Python, maar compileert naar C.
+Je hele script wordt een native binary. Geen tolk, geen Python
+nodig om te draaien. Het eindpunt van de reis: 95,9% van de
+snelheid van handgeschreven C.</p>
 </div>
 <div class="nc-card">
 <h3 id="je-kunt-het-zelf-nameten">Je kunt het zelf nameten.</h3>
