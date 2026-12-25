@@ -1439,17 +1439,20 @@ daarna is er gemeten. Een vraag die fout gaat, is niet snel.</p>
 <p>De zwaarste vraag van de reeks — q21, een meerledige join over de
 orderhistorie — rekent NoodleDB uit in 2,11 seconde. De volledige reeks
 staat in de tabel.</p>
-<p>Waar we staan: op q01 en q06 is NoodleDB sneller dan DuckDB — de snelste
-database in deze vergelijking — met 13% respectievelijk 34%. Tegenover
+<p>Waar we staan: op q01, q06 en q10 is NoodleDB sneller dan DuckDB — de snelste
+database in deze vergelijking — met 13%, 34% respectievelijk 17%. Tegenover
 PostgreSQL 18 wint NoodleDB 14 van de 22 vragen, tegenover SQLite 17 van
 de 18 gemeten vragen. Op de overige vragen is DuckDB nog sneller; dat is
 het open verbetertraject.</p>
 <p><em>(iMac Pro, TPC-H-afgeleide vragen schaalfactor 1 (~1 GB), NoodleDB-build
 adbc7eb5e gemeten op 1 december 2026 in een stil meetvenster (geen
-parallelle runs of builds); DuckDB, PostgreSQL 18 en SQLite op
-30 oktober 2026, zelfde machine, zelfde data; alle engines mediaan van 5 runs,
-uitkomst per vraag gecontroleerd tegen een onafhankelijk orakel; geen
-officiële TPC-benchmark.)</em></p>
+parallelle runs of builds); q10 opnieuw gemeten op 25 december 2026 na
+de join-parallelisatie (build c91699362, mediaan van 12 koude runs, load
+2,9-4,0 met actieve lanes eerlijk gerapporteerd; overige NoodleDB-cijfers
+ongewijzigd gemeten op 1 december); DuckDB, PostgreSQL 18 en SQLite op
+30 oktober 2026, zelfde machine, zelfde data; alle engines mediaan van
+hun runs, uitkomst per vraag gecontroleerd tegen een onafhankelijk orakel;
+geen officiële TPC-benchmark.)</em></p>
 <table>
 <thead>
 <tr>
@@ -1526,8 +1529,8 @@ officiële TPC-benchmark.)</em></p>
 </tr>
 <tr>
 <td>Q10</td>
-<td style="text-align: right;">633,69</td>
-<td style="text-align: right;"><strong>37,10</strong></td>
+<td style="text-align: right;"><strong>30,61</strong></td>
+<td style="text-align: right;">37,10</td>
 <td style="text-align: right;">956,31</td>
 <td style="text-align: right;">1.978,00</td>
 </tr>

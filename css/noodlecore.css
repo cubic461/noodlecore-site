@@ -321,3 +321,13 @@
   font-family: var(--nc-mono);
   font-size: 0.86rem;
 }
+
+/* NOO-3923 vertaalvenster */
+.md-typeset .vertaler { border: 1px solid rgba(0,0,0,0.12); border-radius: 12px; padding: 1rem; margin: 1.2rem 0; }
+.md-typeset .vertaler textarea { width: 100%; box-sizing: border-box; font-family: var(--nc-mono, monospace); font-size: 0.9rem; }
+.md-typeset .vertaler pre { max-height: 22rem; overflow: auto; }
+.md-typeset .vertaler-demos { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-bottom: 0.8rem; }
+.md-typeset .vertaler-actions { display: flex; flex-wrap: wrap; gap: 0.4rem; margin: 0.6rem 0; }
+.md-typeset .vertaler-btn { cursor: pointer; }
+.md-typeset .vertaler-btn:disabled { opacity: 0.45; cursor: default; }
+.md-typeset .vertaler-meta, .md-typeset .vertaler-status, .md-typeset .vertaler-privacy { font-size: 0.85rem; opacity: 0.85; }

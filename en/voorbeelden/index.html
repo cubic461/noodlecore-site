@@ -1441,16 +1441,19 @@ fast.</p>
 <p>The heaviest question of the series — q21, a multi-way join over the
 order history — NoodleDB computes in 2.11 seconds. The full series is in
 the table.</p>
-<p>Where we stand: on q01 and q06 NoodleDB is faster than DuckDB — the
-fastest database in this comparison — by 13% and 34% respectively.
+<p>Where we stand: on q01, q06 and q10 NoodleDB is faster than DuckDB — the
+fastest database in this comparison — by 13%, 34% and 17% respectively.
 Against PostgreSQL 18 NoodleDB wins 14 of the 22 questions, against
 SQLite 17 of the 18 measured questions. On the remaining questions
 DuckDB is still faster; that is the open improvement path.</p>
 <p><em>(iMac Pro, TPC-H-derived questions scale factor 1 (~1 GB), NoodleDB build
 adbc7eb5e measured on 1 December 2026 in a quiet measurement window (no
-parallel runs or builds); DuckDB, PostgreSQL 18 and SQLite on
-30 October 2026, same machine, same data; all engines median of 5 runs,
-every answer checked against an independent oracle; not an official
+parallel runs or builds); q10 re-measured on 25 December 2026 after the
+join parallelization (build c91699362, median of 12 cold runs, load
+2.9-4.0 with active lanes fairly reported; other NoodleDB numbers
+unchanged, measured on 1 December); DuckDB, PostgreSQL 18 and SQLite on
+30 October 2026, same machine, same data; all engines median of their
+runs, every answer checked against an independent oracle; not an official
 TPC benchmark.)</em></p>
 <table>
 <thead>
@@ -1528,8 +1531,8 @@ TPC benchmark.)</em></p>
 </tr>
 <tr>
 <td>Q10</td>
-<td style="text-align: right;">633.69</td>
-<td style="text-align: right;"><strong>37.10</strong></td>
+<td style="text-align: right;"><strong>30.61</strong></td>
+<td style="text-align: right;">37.10</td>
 <td style="text-align: right;">956.31</td>
 <td style="text-align: right;">1,978.00</td>
 </tr>
