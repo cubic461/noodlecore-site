@@ -604,6 +604,33 @@
   
   
     <li class="md-nav__item">
+      <a href="../vertaler/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Python → NoodleCore
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../zelfherstel/" class="md-nav__link">
         
   
@@ -898,7 +925,11 @@ no C compiler. What you read here is exactly what was measured.</p>
 <h2 id="what-you-need">What you need</h2>
 <ul>
 <li>Linux or macOS</li>
-<li>Python 3.9 or newer</li>
+<li>Python 3.11 or newer. On Rocky/RHEL/CentOS 9 the default <code>python3</code> is
+  3.9 — install the parallel package instead:
+  <code>sudo dnf install python3.11 python3.11-pip</code> (the release page mentions
+  this too). On Debian/Ubuntu and Fedora the default Python is new enough;
+  on macOS and Windows use the installers from python.org.</li>
 <li>A C compiler: <code>cc</code>, <code>gcc</code> or <code>clang</code> (if it is missing, the installer
   tells you exactly which command installs one for your distribution)</li>
 <li><code>git</code></li>
