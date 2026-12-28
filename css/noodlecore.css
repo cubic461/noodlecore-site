@@ -329,5 +329,8 @@
 .md-typeset .vertaler-demos { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-bottom: 0.8rem; }
 .md-typeset .vertaler-actions { display: flex; flex-wrap: wrap; gap: 0.4rem; margin: 0.6rem 0; }
 .md-typeset .vertaler-btn { cursor: pointer; }
+
+/* Rechter inhoudsopgave (TOC) site-breed verbergen (Michael 28dec) */
+.md-sidebar--secondary { display: none !important; }
 .md-typeset .vertaler-btn:disabled { opacity: 0.45; cursor: default; }
 .md-typeset .vertaler-meta, .md-typeset .vertaler-status, .md-typeset .vertaler-privacy { font-size: 0.85rem; opacity: 0.85; }
