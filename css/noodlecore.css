@@ -311,6 +311,162 @@
 .nc-hero-code {
   margin: 1.4rem 0 0;
 }
+
+/* ── Homepage race-venster (Michael 28dec) ── */
+.nc-race {
+  margin: 2rem 0 0;
+}
+.nc-race > p:first-child {
+  font-size: 0.82rem;
+  font-weight: 550;
+  letter-spacing: 0.01em;
+  color: rgba(0, 0, 0, 0.55);
+  margin: 0 0 0.8rem;
+}
+.nc-race-code {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.9rem;
+}
+.nc-race-pane {
+  min-width: 0;
+}
+.nc-race-pane h2 {
+  margin: 0 0 0.45rem;
+  font-size: 0.95rem;
+  letter-spacing: 0.02em;
+}
+.nc-race-pane pre {
+  margin: 0;
+  min-height: 15rem;
+  font-size: 0.78rem;
+  line-height: 1.5;
+}
+.nc-race-btns {
+  display: flex;
+  gap: 0.9rem;
+  margin: 1rem 0 0;
+  align-items: center;
+}
+.md-typeset .nc-race-btn {
+  cursor: pointer;
+  font: inherit;
+  font-weight: 600;
+  font-size: 1rem;
+  color: #fff;
+  background: var(--nc-accent);
+  border: none;
+  border-radius: 12px;
+  padding: 0.62rem 1.4rem;
+  transition: transform 0.25s cubic-bezier(0.2, 0, 0, 1), box-shadow 0.25s;
+}
+.md-typeset .nc-race-btn:hover {
+  transform: translateY(-1px) scale(1.015);
+  box-shadow: 0 6px 18px rgba(255, 109, 0, 0.32);
+}
+.nc-race-result {
+  margin: 1rem 0 0;
+  font-size: 0.9rem;
+  color: rgba(0, 0, 0, 0.7);
+}
+.nc-race-result code {
+  font-size: 0.86em;
+}
+.nc-race-bar {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  margin: 0.3rem 0;
+}
+.nc-race-lab {
+  width: 6.5rem;
+  font-size: 0.82rem;
+  font-weight: 600;
+  text-align: right;
+  flex-shrink: 0;
+}
+.nc-race-track {
+  flex: 1;
+  height: 1.3rem;
+  background: rgba(0, 0, 0, 0.06);
+  border-radius: 7px;
+  overflow: hidden;
+}
+.nc-race-fill {
+  height: 100%;
+  width: 0%;
+  border-radius: 7px;
+}
+.nc-race-py {
+  background: #b9b9b9;
+}
+.nc-race-nc {
+  background: linear-gradient(90deg, var(--nc-accent), #ff8f3f);
+}
+.nc-race-t {
+  width: 5.2rem;
+  font-size: 0.82rem;
+  font-variant-numeric: tabular-nums;
+  flex-shrink: 0;
+}
+.nc-race-eind {
+  margin: 0.5rem 0 0;
+  font-size: 1.02rem;
+}
+.nc-race-eind strong {
+  color: var(--nc-accent);
+  font-size: 1.15rem;
+  margin-right: 0.15rem;
+}
+.nc-race-bron {
+  font-size: 0.78rem;
+  color: rgba(0, 0, 0, 0.5);
+}
+.nc-race-running .nc-race-fill.nc-done {
+  filter: saturate(0.4);
+}
+.nc-race-demos {
+  display: flex;
+  gap: 0.55rem;
+  flex-wrap: wrap;
+  margin: 0.9rem 0 0;
+}
+.md-typeset .nc-demo-btn {
+  cursor: pointer;
+  font: inherit;
+  font-size: 0.88rem;
+  font-weight: 550;
+  color: var(--nc-text);
+  background: rgba(0, 0, 0, 0.05);
+  border: 1.5px solid rgba(0, 0, 0, 0.12);
+  border-radius: 999px;
+  padding: 0.34rem 0.95rem;
+  transition: border-color 0.2s, background 0.2s;
+}
+.md-typeset .nc-demo-btn:hover {
+  border-color: var(--nc-accent);
+}
+.md-typeset .nc-demo-btn.active {
+  background: var(--nc-accent);
+  border-color: var(--nc-accent);
+  color: #fff;
+}
+.nc-race-note {
+  display: block;
+  margin: 0.7rem 0 0;
+  font-size: 0.78rem;
+  color: rgba(0, 0, 0, 0.5);
+}
+@media (max-width: 640px) {
+  .nc-race-code {
+    grid-template-columns: 1fr;
+  }
+  .nc-race-lab {
+    width: 5.2rem;
+    font-size: 0.76rem;
+  }
+}
+
 .nc-hero-code pre {
   margin: 0;
   border-radius: 14px;

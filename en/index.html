@@ -344,6 +344,29 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
+  <a href="#python" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Python
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#noodlecore" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        NoodleCore
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="NoodleCore">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
   <a href="#fast" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -353,8 +376,8 @@
   </a>
   
 </li>
-      
-        <li class="md-nav__item">
+        
+          <li class="md-nav__item">
   <a href="#database-included" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -364,8 +387,8 @@
   </a>
   
 </li>
-      
-        <li class="md-nav__item">
+        
+          <li class="md-nav__item">
   <a href="#memory-safe" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -375,8 +398,8 @@
   </a>
   
 </li>
-      
-        <li class="md-nav__item">
+        
+          <li class="md-nav__item">
   <a href="#your-code-stays-yours" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -386,8 +409,8 @@
   </a>
   
 </li>
-      
-        <li class="md-nav__item">
+        
+          <li class="md-nav__item">
   <a href="#bring-your-old-code-along" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -397,8 +420,8 @@
   </a>
   
 </li>
-      
-        <li class="md-nav__item">
+        
+          <li class="md-nav__item">
   <a href="#python-stays-and-gets-faster" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -406,6 +429,11 @@
       
     </span>
   </a>
+  
+</li>
+        
+      </ul>
+    </nav>
   
 </li>
       
@@ -882,6 +910,29 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
+  <a href="#python" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Python
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#noodlecore" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        NoodleCore
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="NoodleCore">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
   <a href="#fast" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -891,8 +942,8 @@
   </a>
   
 </li>
-      
-        <li class="md-nav__item">
+        
+          <li class="md-nav__item">
   <a href="#database-included" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -902,8 +953,8 @@
   </a>
   
 </li>
-      
-        <li class="md-nav__item">
+        
+          <li class="md-nav__item">
   <a href="#memory-safe" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -913,8 +964,8 @@
   </a>
   
 </li>
-      
-        <li class="md-nav__item">
+        
+          <li class="md-nav__item">
   <a href="#your-code-stays-yours" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -924,8 +975,8 @@
   </a>
   
 </li>
-      
-        <li class="md-nav__item">
+        
+          <li class="md-nav__item">
   <a href="#bring-your-old-code-along" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -935,8 +986,8 @@
   </a>
   
 </li>
-      
-        <li class="md-nav__item">
+        
+          <li class="md-nav__item">
   <a href="#python-stays-and-gets-faster" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -944,6 +995,11 @@
       
     </span>
   </a>
+  
+</li>
+        
+      </ul>
+    </nav>
   
 </li>
       
@@ -1020,6 +1076,45 @@
 <p><span class="nc-hero-copy">You write the code.<br>
 NoodleCore handles the rest — the speed, the memory,<br>
 and the database is already built in.</span></p>
+<div class="nc-race">
+<p><strong>See it run yourself</strong> — same code, two languages, really measured on one machine (iMac Pro, median of 5 runs, 28 December 2026).</p>
+<div class="nc-race-code">
+<div class="nc-race-pane">
+<h2 id="python">Python</h2>
+<pre><code class="language-text">def fibonacci(n: int) -&gt; int:
+    if n &lt;= 1:
+        return n
+    return fibonacci(n - 1) + fibonacci(n - 2)
+
+print(fibonacci(32))
+</code></pre>
+</div>
+<div class="nc-race-pane">
+<h2 id="noodlecore">NoodleCore</h2>
+<pre><code class="language-text">fn fibonacci(n: int): int {
+    if (n &lt;= 1) { return n }
+    return fibonacci(n - 1) + fibonacci(n - 2)
+}
+
+fn main(): int {
+    print(fibonacci(32))
+    return 0
+}
+</code></pre>
+</div>
+</div>
+<div class="nc-race-btns">
+<button class="nc-race-btn" onclick="ncRaceRun(this)">▶ Run</button>
+</div>
+<div class="nc-race-result" data-nc="10.7 ms" data-py="787.3 ms" data-x="75.7x" id="nc-race-result">
+Both print <code>2178309</code>. Click Run to see the race.
+</div>
+<div class="nc-race-demos">
+<button class="nc-demo-btn" onclick="ncDemoSelect(this, 'fib')">fibonacci</button>
+<button class="nc-demo-btn" onclick="ncDemoSelect(this, 'primes')">primes</button>
+</div>
+<p><small class="nc-race-note">More measurable differences: <a href="voorbeelden/">all benchmarks →</a> NDB vs DuckDB/PG/SQLite on the examples page.</small></p>
+</div>
 <div class="nc-hero-code">
 <pre><code class="language-text">fn loop_sum(n: int) -&gt; int {
     var total = 0
@@ -1158,6 +1253,8 @@ talk about what your codebase could save.</p>
       <script src="../assets/javascripts/bundle.d7400e89.min.js"></script>
       
         <script src="../js/playground.js"></script>
+      
+        <script src="../js/home-race.js"></script>
       
     
   </body>
