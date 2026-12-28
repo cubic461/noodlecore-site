@@ -525,6 +525,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#windows" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Windows
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#wat-je-downloadt-en-wat-niet" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -884,6 +895,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#windows" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Windows
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#wat-je-downloadt-en-wat-niet" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -924,7 +946,8 @@ geen pip, geen C-compiler. Wat hier staat, is precies wat gemeten is.</p>
 </blockquote>
 <h2 id="wat-je-nodig-hebt">Wat je nodig hebt</h2>
 <ul>
-<li>Linux of macOS</li>
+<li>Linux of macOS (Windows heeft een eigen zip-route, zie de sectie
+  <a href="#windows">Windows</a> hieronder)</li>
 <li>Python 3.11 of nieuwer. Op Rocky/RHEL/CentOS 9 is de standaard
   <code>python3</code> 3.9 — installeer het parallel-pakket:
   <code>sudo dnf install python3.11 python3.11-pip</code> (de installatiepagina van
@@ -974,6 +997,25 @@ noodle update --rollback  # direct terug naar de vorige versie
 nieuwe versie ernaast, draaide hello.nc onder de nieuwe versie (0 fouten) en
 schakelde daarna met één commando terug naar 1.1.0, met beide versies nog op
 schijf.</p>
+<h2 id="windows">Windows</h2>
+<p>Op Windows installeer je via de Windows-zip op de
+<a href="https://github.com/cubic461/NoodleCore-Public/releases/latest">release-pagina</a>.</p>
+<ol>
+<li>Pak de zip uit in een map, bijvoorbeeld <code>Downloads\NoodleCore</code>.</li>
+<li>Open PowerShell in die map en draai:</li>
+</ol>
+<p><code>powershell
+   powershell -ExecutionPolicy Bypass -File .\install.ps1</code></p>
+<p>De installer zoekt zelf de nieuwste Python 3.11+ (opent anders de
+downloadpagina van Python), installeert naar <code>C:\NoodleCore</code> (aanpasbaar
+met <code>-InstallDir</code>) en draait een zelftest: het versie-bewijs plus het
+compileren en draaien van <code>examples\hello.nc</code>. De-installeren gaat met
+<code>uninstall.ps1</code> uit dezelfde map.</p>
+<p>Voor <code>noodle build</code> en <code>noodle run</code> heb je een C-compiler nodig:
+MinGW-w64 gcc via MSYS2. De stap-voor-staproute staat in
+<a href="https://github.com/cubic461/NoodleCore-Public/blob/main/docs/windows-install.md">windows-install.md</a>
+in de repository (getest op Windows met MSYS2/MinGW-w64, 16 november 2026).
+De zip zelf wordt door de release-automatisering op Windows gebouwd.</p>
 <h2 id="wat-je-downloadt-en-wat-niet">Wat je downloadt (en wat niet)</h2>
 <p>De download bevat alles van de taal zelf: de compiler naar C, de runner,
 het installatie- en update-programma, voorbeelden en tests. NoodleDB, de

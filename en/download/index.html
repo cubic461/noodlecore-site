@@ -525,6 +525,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#windows" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Windows
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#what-you-download-and-what-you-dont" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -884,6 +895,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#windows" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Windows
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#what-you-download-and-what-you-dont" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -924,7 +946,8 @@ no C compiler. What you read here is exactly what was measured.</p>
 </blockquote>
 <h2 id="what-you-need">What you need</h2>
 <ul>
-<li>Linux or macOS</li>
+<li>Linux or macOS (Windows has its own zip route, see the
+  <a href="#windows">Windows</a> section below)</li>
 <li>Python 3.11 or newer. On Rocky/RHEL/CentOS 9 the default <code>python3</code> is
   3.9 — install the parallel package instead:
   <code>sudo dnf install python3.11 python3.11-pip</code> (the release page mentions
@@ -970,6 +993,25 @@ noodle update --rollback  # switch back to the previous version instantly
 <p>Updating is proven working: an update from 1.1.0 to 1.2.0 installed the new
 version alongside, ran hello.nc under the new version (0 errors), and then
 switched back to 1.1.0 with a single command, both versions still on disk.</p>
+<h2 id="windows">Windows</h2>
+<p>On Windows you install via the Windows zip on the
+<a href="https://github.com/cubic461/NoodleCore-Public/releases/latest">release page</a>.</p>
+<ol>
+<li>Unpack the zip into a folder, for example <code>Downloads\NoodleCore</code>.</li>
+<li>Open PowerShell in that folder and run:</li>
+</ol>
+<p><code>powershell
+   powershell -ExecutionPolicy Bypass -File .\install.ps1</code></p>
+<p>The installer finds the newest Python 3.11+ by itself (otherwise it opens
+the Python download page), installs to <code>C:\NoodleCore</code> (adjustable with
+<code>-InstallDir</code>) and runs a selftest: the version check plus compiling and
+running <code>examples\hello.nc</code>. Uninstall with <code>uninstall.ps1</code> from the same
+folder.</p>
+<p><code>noodle build</code> and <code>noodle run</code> need a C compiler: MinGW-w64 gcc via
+MSYS2. The step-by-step route is in
+<a href="https://github.com/cubic461/NoodleCore-Public/blob/main/docs/windows-install.md">windows-install.md</a>
+in the repository (tested on Windows with MSYS2/MinGW-w64, 16 November
+2026). The zip itself is built on Windows by the release automation.</p>
 <h2 id="what-you-download-and-what-you-dont">What you download (and what you don't)</h2>
 <p>The download contains the language toolchain: the compiler to C, the runner,
 the installer and updater, examples and tests. NoodleDB, the database engine,
