@@ -1031,6 +1031,8 @@ compilatie naar native C oplevert zonder dat je zelf iets verandert.</p>
     total = 0
     for i in range(n):
         total += i
+        if total &gt; 9_000_000_000:
+            total -= 9_000_000_000
     return total
 
 print(loop_sum(10_000_000))
@@ -1043,6 +1045,9 @@ print(loop_sum(10_000_000))
     var i = 0
     while i &lt; n {
         total = total + i
+        if total &gt; 9000000000 {
+            total = total - 9000000000
+        }
         i = i + 1
     }
     return total
@@ -1050,7 +1055,8 @@ print(loop_sum(10_000_000))
 </code></pre>
 </div>
 </div>
-<p><strong>Gemeten resultaat</strong> <em>(iMac Pro, snelste van 3 runs; C-zijde met -O3 -march=native)</em></p>
+<p><strong>Gemeten resultaat</strong> <em>(iMac Pro, fib-mediaan van 5 runs, CPython 3.15.3, 28 december 2026 — zelfde
+werk, zelfde batch; beide kanten met opvang-regel zodat de total af en toe teruggezet wordt)</em></p>
 <table>
 <thead>
 <tr>
@@ -1061,20 +1067,20 @@ print(loop_sum(10_000_000))
 </thead>
 <tbody>
 <tr>
-<td>Python (CPython 3.11)</td>
-<td>609,1 ms</td>
+<td>Python (CPython 3.15)</td>
+<td>635,6 ms</td>
 <td>—</td>
 </tr>
 <tr>
 <td>NoodleCore → C</td>
-<td>17,2 ms</td>
-<td><strong>35,4× sneller</strong></td>
+<td>17,8 ms</td>
+<td><strong>35,7× sneller</strong></td>
 </tr>
 </tbody>
 </table>
-<p>Hoeveel je wint groeit met het aandeel zuiver rekenwerk. Onze zwaarste
-rekenmeting (arithmetic, 1 miljoen iteraties) meet 51.826 ms in Python tegen
-17 ms native: 3.049×. Dat is een ándere test dan hierboven; alle
+<p>Hoeveel je wint groeit met het aandeel zuiver rekenwerk. Onze diepste
+rekenmeting (fib(30), puur recursief rekenwerk) meet 126,7 ms in Python tegen
+2,4 ms via de dylib: 52×. Dat is een ándere test dan hierboven; alle
 Python-vergelijkingen staan samen op de <a href="../features/">Taalfeatures</a>-pagina.</p>
 <h2 id="voorbeeld-2-de-tol-van-de-taal-zelf-nc-tegen-handgeschreven-c">Voorbeeld 2: de tol van de taal zelf (NC tegen handgeschreven C)</h2>
 <p>De vraag achter elke "snelle taal": hoeveel kost de taal zélf? Voor
@@ -1098,19 +1104,27 @@ dezelfde compile-vlaggen (-O3 -march=native). Hier de string-append-test:
 <div>
 <p><strong>Handgeschreven C</strong></p>
 <pre><code class="language-c">#include &lt;stdio.h&gt;
+#include &lt;stdint.h&gt;
+#include &lt;stdlib.h&gt;
 #include &lt;string.h&gt;
 
 int main(void) {
-    char buf[100001];
-    memset(buf, 'x', 100000);
-    buf[100000] = 0;
+    int64_t cap = 64, len = 1;
+    char* buf = malloc(cap);
+    buf[0] = 'x';
+    for (int i = 0; i &lt; 100000; i++) {
+        if (len + 1 &gt; cap) { cap *= 2; buf = realloc(buf, cap); }
+        buf[len++] = 'x';
+    }
+    buf[len] = 0;
     printf(&quot;%zu\n&quot;, strlen(buf));
+    free(buf);
     return 0;
 }
 </code></pre>
 </div>
 </div>
-<p><strong>Gemeten resultaat</strong> <em>(iMac Pro, snelste van 3 runs; C-zijde met -O3 -march=native)</em></p>
+<p><strong>Gemeten resultaat</strong> <em>(iMac Pro, mediaan van 5 runs, CPython 3.15.3, 28 december 2026; C-zijde cc -O2)</em></p>
 <table>
 <thead>
 <tr>
@@ -1121,25 +1135,25 @@ int main(void) {
 </thead>
 <tbody>
 <tr>
-<td>Python (CPython 3.11)</td>
-<td>8,4 ms</td>
+<td>Python (CPython 3.15)</td>
+<td>33,0 ms</td>
 <td>—</td>
 </tr>
 <tr>
 <td>Handgeschreven C</td>
-<td>5,0 ms</td>
-<td>1,7× sneller dan Python</td>
+<td>4,2 ms</td>
+<td>7,8× sneller dan Python</td>
 </tr>
 <tr>
 <td>NoodleCore → C</td>
-<td>5,1 ms</td>
-<td>1,6× sneller dan Python</td>
+<td>5,0 ms</td>
+<td>6,6× sneller dan Python</td>
 </tr>
 </tbody>
 </table>
-<p>Drie talen, één test, en de kern van het verhaal: NC (5,1 ms) zit binnen
-de 2% van handgeschreven C (5,0 ms), terwijl Python 68% meer tijd nodig
-heeft dan C. De taal tussen Python en C valt volledig weg; de tol die
+<p>Drie talen, één test, en de kern van het verhaal: NC (5,0 ms) draait op
+115% van handgeschreven C (4,2 ms), terwijl Python 6,6× trager is dan NC.
+De taal tussen Python en C valt vrijwel volledig weg; de tol die
 betaald wordt, is die van Python zelf.</p>
 <h2 id="voorbeeld-3-database-noodledb-tegen-sqlite">Voorbeeld 3: database (NoodleDB tegen SQLite)</h2>
 <p>De derde pijler: de database zit in de taal. Dezelfde vraag over dezelfde
@@ -1728,7 +1742,7 @@ lees je mee. Meer achtergrond: <a href="../over-de-maker/">over de maker</a>.</p
       
         <script src="../js/playground.js"></script>
       
-        <script src="../js/home-race-v2.js"></script>
+        <script src="../js/home-race-v3.js"></script>
       
     
   </body>

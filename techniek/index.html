@@ -1003,10 +1003,12 @@ van de tijd van handgeschreven C — dus 4% sneller. Geen schatting;
 wie de benchmarkrapporten wil zien, krijgt ze op vraag.</p>
 <p><code>noodle run</code> versnelt bestaande Python van binnenuit — net zoals Ruff
 en uv de Python-wereld versnelden, maar dan voor <em>jouw</em> code:</p>
-<pre><code class="language-text">hot loop in Python     217 ms
-zelfde loop via NC      34 ms    (6,4×)
-in-process (dylib)      0,9 ms   (243×)
+<pre><code class="language-text">fib(30) in Python        126,7 ms
+zelfde via NC-native     8,1 ms   (16×)
+in-process (dylib)       2,4 ms   (52×)
 </code></pre>
+<p><em>(iMac Pro, fib(30), mediaan van 5 runs, CPython 3.15.3, 28 december 2026 — Python en
+dylib in-process gemeten, NC-native als procestijd incl. opstart.)</em></p>
 <p>Geen runtime-meelopers, geen tolk tussen jouw code en de CPU.</p>
 <h2 id="zelfcompilerend-self-hosting">Zelfcompilerend (self-hosting)</h2>
 <p>De compiler is geschreven in NoodleCore en compileert zichzelf.
@@ -1125,7 +1127,7 @@ leverancier. De NIST COBOL-suite (459/459) is de referentieproef.</p>
       
         <script src="../js/playground.js"></script>
       
-        <script src="../js/home-race-v2.js"></script>
+        <script src="../js/home-race-v3.js"></script>
       
     
   </body>

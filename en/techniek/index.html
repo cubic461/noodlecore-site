@@ -1003,10 +1003,12 @@ hand-written C's time on average — 4% faster. No estimates; ask for
 the benchmark reports and you'll get them.</p>
 <p><code>noodle run</code> accelerates existing Python from the inside — the way
 Ruff and uv sped up the Python world, but for <em>your</em> code:</p>
-<pre><code class="language-text">hot loop in Python     217 ms
-same loop via NC        34 ms    (6.4x)
-in-process (dylib)      0.9 ms   (243x)
+<pre><code class="language-text">fib(30) in Python        126.7 ms
+same via NC native       8.1 ms   (16×)
+in-process (dylib)       2.4 ms   (52×)
 </code></pre>
+<p><em>(iMac Pro, fib(30), median of 5 runs, CPython 3.15.3, 28 December 2026 — Python and
+dylib measured in-process, NC-native as process time incl. startup.)</em></p>
 <p>No runtime tag-alongs, no interpreter standing between your code and
 the CPU.</p>
 <h2 id="self-compiling-self-hosting">Self-compiling (self-hosting)</h2>
@@ -1126,7 +1128,7 @@ reference test.</p>
       
         <script src="../../js/playground.js"></script>
       
-        <script src="../../js/home-race-v2.js"></script>
+        <script src="../../js/home-race-v3.js"></script>
       
     
   </body>

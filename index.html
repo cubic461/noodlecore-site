@@ -1021,20 +1021,24 @@
 Je schrijft ze zoals je denkt.<br>
 En de database zit er al bij.</span></p>
 <div class="nc-race">
-<p><strong>Zie het zelf draaien</strong> — zelfde code, twee talen, echt gemeten. Klik op Run.</p>
+<p><strong>Zie het zelf draaien</strong> — zelfde code, twee talen, echt gemeten. Kies een taal, klik op Run.</p>
 <div class="nc-race-win" id="nc-race-win">
 <div class="nc-race-chrome">
 <span class="nc-race-dots"><i></i><i></i><i></i></span>
 <span class="nc-race-title" id="nc-race-title">fibonacci</span>
 <span class="nc-race-tabs">
-<button class="nc-demo-btn" onclick="ncDemoSelect(this, 'fib')">fibonacci</button>
+<button class="nc-demo-btn" onclick="ncDemoSelect(this, 'python')">Python</button>
+<button class="nc-demo-btn" onclick="ncDemoSelect(this, 'javascript')">JavaScript</button>
+<button class="nc-demo-btn" onclick="ncDemoSelect(this, 'ruby')">Ruby</button>
+<button class="nc-demo-btn" onclick="ncDemoSelect(this, 'fortran')">FORTRAN</button>
+<button class="nc-demo-btn" onclick="ncDemoSelect(this, 'cobol')">COBOL</button>
 <button class="nc-demo-btn" onclick="ncDemoSelect(this, 'primes')">priemgetallen</button>
 </span>
 <button class="nc-race-runbtn" id="nc-race-runbtn" onclick="ncRaceRun(this)">▶ Run</button>
 </div>
 <div class="nc-race-cols">
 <div class="nc-race-col">
-<span class="nc-race-lang">Python</span>
+<span class="nc-race-lang" id="nc-lang-l">Python</span>
 <pre class="nc-race-code" id="nc-code-py"></pre>
 <div class="nc-race-stat" id="nc-stat-py">python fibonacci.py <span class="nc-cursor"></span></div>
 <div class="nc-race-track">
@@ -1194,7 +1198,7 @@ over wat jouw codebase kan besparen.</p>
       
         <script src="js/playground.js"></script>
       
-        <script src="js/home-race-v2.js"></script>
+        <script src="js/home-race-v3.js"></script>
       
     
   </body>

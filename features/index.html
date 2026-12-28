@@ -990,7 +990,7 @@ Hieronder de hoogtepunten.</p>
 <li><strong>Lussen tot 3,3× sneller dan handgeschreven C</strong>: geheugen dat per ronde
   sterft, wordt automatisch hergebruikt in plaats van telkens opnieuw
   gevraagd — gemeten op een hashmap-workload, met identieke outputs.</li>
-<li>Tegenover Python: rekenwerk 3.049×, loop-som 35,4×, matrix 21,2×.</li>
+<li>Tegenover Python: fib(30) 52×, loop-som 35,7×, matrix 49×.</li>
 </ul>
 <h2 id="twee-productiebackends-bit-exact-gelijk">Twee productiebackends, bit-exact gelijk</h2>
 <ul>
@@ -1034,7 +1034,7 @@ Hieronder de hoogtepunten.</p>
 <h2 id="samenwerken-met-wat-je-al-hebt">Samenwerken met wat je al hebt</h2>
 <ul>
 <li><strong>Python gebruiken én versnellen</strong>: port de trage delen naar NC, gemeten
-  tot 35,4× (loop) en 3.049× (rekenwerk), en houd de rest in Python.
+  tot 35,7× (loop) en 52× (fib-rekenwerk), en houd de rest in Python.
   De Python-naar-NC-converter (2.517 regels, 32 AST-handlers) doet het
   zware werk automatisch.</li>
 <li><strong>C-bibliotheken</strong>: NC roept native C-bibliotheken rechtstreeks aan;
@@ -1056,12 +1056,12 @@ Hieronder de hoogtepunten.</p>
 <tbody>
 <tr>
 <td>Reken-loops (sommeren, rekenwerk)</td>
-<td>tot 3.049×</td>
+<td>tot 35,7×</td>
 <td>de tolk valt weg: bytecode per iteratie wordt machine code</td>
 </tr>
 <tr>
 <td>Matrix-wiskunde</td>
-<td>21,2×</td>
+<td>49×</td>
 <td>AVX2-vectorisatie berekent 8 floats per klok</td>
 </tr>
 <tr>
@@ -1166,7 +1166,7 @@ wacht, kan geen enkele taal sneller maken.</p>
       
         <script src="../js/playground.js"></script>
       
-        <script src="../js/home-race-v2.js"></script>
+        <script src="../js/home-race-v3.js"></script>
       
     
   </body>

@@ -1031,6 +1031,8 @@ compilation to native C delivers without changing anything yourself.</p>
     total = 0
     for i in range(n):
         total += i
+        if total &gt; 9_000_000_000:
+            total -= 9_000_000_000
     return total
 
 print(loop_sum(10_000_000))
@@ -1043,6 +1045,9 @@ print(loop_sum(10_000_000))
     var i = 0
     while i &lt; n {
         total = total + i
+        if total &gt; 9000000000 {
+            total = total - 9000000000
+        }
         i = i + 1
     }
     return total
@@ -1050,7 +1055,8 @@ print(loop_sum(10_000_000))
 </code></pre>
 </div>
 </div>
-<p><strong>Measured result</strong> <em>(iMac Pro, fastest of 3 runs; C side with -O3 -march=native)</em></p>
+<p><strong>Measured result</strong> <em>(iMac Pro, median of 5 runs, CPython 3.15.3, 28 December 2026 — identical
+work, single batch; both sides with a wrap guard that resets the total occasionally)</em></p>
 <table>
 <thead>
 <tr>
@@ -1061,21 +1067,21 @@ print(loop_sum(10_000_000))
 </thead>
 <tbody>
 <tr>
-<td>Python (CPython 3.11)</td>
-<td>609.1 ms</td>
+<td>Python (CPython 3.15)</td>
+<td>635.6 ms</td>
 <td>—</td>
 </tr>
 <tr>
 <td>NoodleCore → C</td>
-<td>17.2 ms</td>
-<td><strong>35.4× faster</strong></td>
+<td>17.8 ms</td>
+<td><strong>35.7× faster</strong></td>
 </tr>
 </tbody>
 </table>
-<p>How much you win grows with the share of pure computation. Our heaviest
-compute benchmark (arithmetic, 1 million iterations) measures 51,826 ms in
-Python against 17 ms native — 3,049×. That is a <em>different</em> test than the one
-above; all Python comparisons are listed together on the
+<p>How much you win grows with the share of pure computation. Our deepest
+compute benchmark (fib(30), pure recursive arithmetic) measures 126.7 ms in
+Python against 2.4 ms via the dylib — 52×. That is a <em>different</em> test than
+the one above; all Python comparisons are listed together on the
 <a href="../features/">Language features</a> page.</p>
 <h2 id="example-2-the-languages-own-tax-nc-versus-hand-written-c">Example 2: the language's own tax (NC versus hand-written C)</h2>
 <p>The question behind every "fast language": how much does the language itself
@@ -1099,19 +1105,27 @@ test: appending one character to a string, 100,000 times.</p>
 <div>
 <p><strong>Hand-written C</strong></p>
 <pre><code class="language-c">#include &lt;stdio.h&gt;
+#include &lt;stdint.h&gt;
+#include &lt;stdlib.h&gt;
 #include &lt;string.h&gt;
 
 int main(void) {
-    char buf[100001];
-    memset(buf, 'x', 100000);
-    buf[100000] = 0;
+    int64_t cap = 64, len = 1;
+    char* buf = malloc(cap);
+    buf[0] = 'x';
+    for (int i = 0; i &lt; 100000; i++) {
+        if (len + 1 &gt; cap) { cap *= 2; buf = realloc(buf, cap); }
+        buf[len++] = 'x';
+    }
+    buf[len] = 0;
     printf(&quot;%zu\n&quot;, strlen(buf));
+    free(buf);
     return 0;
 }
 </code></pre>
 </div>
 </div>
-<p><strong>Measured result</strong> <em>(iMac Pro, fastest of 3 runs; C side with -O3 -march=native)</em></p>
+<p><strong>Measured result</strong> <em>(iMac Pro, median of 5 runs, CPython 3.15.3, 28 December 2026; C side cc -O2)</em></p>
 <table>
 <thead>
 <tr>
@@ -1122,25 +1136,25 @@ int main(void) {
 </thead>
 <tbody>
 <tr>
-<td>Python (CPython 3.11)</td>
-<td>8.4 ms</td>
+<td>Python (CPython 3.15)</td>
+<td>33.0 ms</td>
 <td>—</td>
 </tr>
 <tr>
 <td>Hand-written C</td>
-<td>5.0 ms</td>
-<td>1.7× faster than Python</td>
+<td>4.2 ms</td>
+<td>7.8× faster than Python</td>
 </tr>
 <tr>
 <td>NoodleCore → C</td>
-<td>5.1 ms</td>
-<td>1.6× faster than Python</td>
+<td>5.0 ms</td>
+<td>6.6× faster than Python</td>
 </tr>
 </tbody>
 </table>
-<p>Three languages, one test — and the core of the story: NC (5.1 ms) sits
-within 2% of hand-written C (5.0 ms), while Python needs 68% more time than
-C. The layer between Python and C disappears entirely; the tax being paid
+<p>Three languages, one test — and the core of the story: NC (5.0 ms) runs at
+115% of hand-written C (4.2 ms), while Python is 6.6× slower than NC.
+The layer between Python and C almost disappears; the tax being paid
 is Python's own.</p>
 <h2 id="example-3-database-noodledb-versus-sqlite">Example 3: database (NoodleDB versus SQLite)</h2>
 <p>The third pillar: the database lives inside the language. The same question
@@ -1730,7 +1744,7 @@ More background: <a href="../over-de-maker/">about the maker</a>.</p>
       
         <script src="../../js/playground.js"></script>
       
-        <script src="../../js/home-race-v2.js"></script>
+        <script src="../../js/home-race-v3.js"></script>
       
     
   </body>

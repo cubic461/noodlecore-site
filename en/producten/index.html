@@ -1112,8 +1112,8 @@ back, with proof instead of promises:</p>
   bank demo bit-exact identical to GnuCOBOL. See
   <a href="../cobol-porting/">cobol-porting.md</a>.</li>
 <li><strong>VB6, RPG and Fortran</strong> to NC and C, preserving business logic.</li>
-<li><strong>Slow Python parts to NC</strong>: up to 3,000x faster, measured
-  (arithmetic work 3,049x).</li>
+<li><strong>Slow Python parts to NC</strong>: arithmetic work up to 52× faster, measured
+  on identical work (fib(30), CPython 3.15.3, 28 December 2026).</li>
 </ul>
 <p>How we work: a free scan, then a pilot that must be green or you pay
 nothing, then rollout layer by layer. More on
@@ -1184,7 +1184,7 @@ nothing, then rollout layer by layer. More on
       
         <script src="../../js/playground.js"></script>
       
-        <script src="../../js/home-race-v2.js"></script>
+        <script src="../../js/home-race-v3.js"></script>
       
     
   </body>

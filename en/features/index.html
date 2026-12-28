@@ -990,7 +990,7 @@ These are the highlights.</p>
 <li><strong>Loops up to 3.3× faster than hand-written C</strong>: memory that dies each
   round is reused automatically instead of being requested anew every
   time — measured on a hashmap workload, with identical outputs.</li>
-<li>Versus Python: arithmetic 3,049×, loop-summing 35.4×, matrices 21.2×.</li>
+<li>Versus Python: fib(30) 52×, loop-summing 35.7×, matrices 49×.</li>
 </ul>
 <h2 id="two-production-backends-bit-exact">Two production backends, bit-exact</h2>
 <ul>
@@ -1032,8 +1032,8 @@ These are the highlights.</p>
 </ul>
 <h2 id="working-with-what-you-already-have">Working with what you already have</h2>
 <ul>
-<li><strong>Use Python and speed it up</strong>: port the slow parts to NC — measured gains
-  up to 35.4× (loops) and 3,049× (arithmetic) — and keep the rest in Python.
+<li><strong>Use Python and speed it up</strong>: port the slow parts to NC, measured
+  up to 35.7× (loops) and 52× (fib work) — and keep the rest in Python.
   The Python-to-NC converter (2,517 lines, 32 AST handlers) does the heavy
   lifting automatically.</li>
 <li><strong>C libraries</strong>: NC calls native C libraries directly; all 279 stdlib
@@ -1055,12 +1055,12 @@ These are the highlights.</p>
 <tbody>
 <tr>
 <td>Arithmetic loops (summing, number crunching)</td>
-<td>up to 3,049×</td>
+<td>up to 35.7×</td>
 <td>the interpreter disappears: per-iteration bytecode becomes machine code</td>
 </tr>
 <tr>
 <td>Matrix math</td>
-<td>21.2×</td>
+<td>49×</td>
 <td>AVX2 vectorization computes 8 floats per clock cycle</td>
 </tr>
 <tr>
@@ -1165,7 +1165,7 @@ or network, no language can speed up.</p>
       
         <script src="../../js/playground.js"></script>
       
-        <script src="../../js/home-race-v2.js"></script>
+        <script src="../../js/home-race-v3.js"></script>
       
     
   </body>

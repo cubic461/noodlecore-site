@@ -904,8 +904,8 @@ Both roads run at the speed of C.</span></p>
 <h3 id="path-1-python-stays">Path 1 — Python stays.</h3>
 <p>Your slow function becomes a NoodleCore module, compiled to
 a dylib. Your Python program loads it via ctypes and calls it
-like any other function. Measured: 243× faster than the Python
-version, in-process.</p>
+like any other function. Measured: 52× faster than the Python
+version, in-process (fib(30), CPython 3.15.3, 28 December 2026).</p>
 </div>
 <div class="nc-card">
 <h3 id="path-2-full-replacement">Path 2 — Full replacement.</h3>
@@ -923,9 +923,9 @@ speed of hand-written C.</p>
 <pre><code>The same measurement as on the tech page:
 
 ```text
-hot loop in Python     217 ms
-same loop via NC        34 ms    (6.4×)
-in-process (dylib)      0.9 ms   (243×)
+fib(30) in Python        126.7 ms
+same via NC native       8.1 ms   (16×)
+in-process (dylib)       2.4 ms   (52×)
 ```
 
 Over 11 scenarios, NoodleCore code runs on average at 95.9% of
@@ -1007,7 +1007,7 @@ The full list is on the <a href="../features/">features page</a>.</p>
       
         <script src="../../js/playground.js"></script>
       
-        <script src="../../js/home-race-v2.js"></script>
+        <script src="../../js/home-race-v3.js"></script>
       
     
   </body>

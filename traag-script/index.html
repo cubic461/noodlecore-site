@@ -904,8 +904,8 @@ Beide wegen draaien op de snelheid van C.</span></p>
 <h3 id="weg-1-python-blijft">Weg 1 — Python blijft.</h3>
 <p>Je trage functie wordt een NoodleCore-module, gecompileerd naar
 een dylib. Je Python-programma laadt hem via ctypes en roept hem
-aan als gewone functie. Gemeten: 243× sneller dan de Python-versie,
-in-process.</p>
+aan als gewone functie. Gemeten: 52× sneller dan de Python-versie,
+in-process (fib(30), CPython 3.15.3, 28 december 2026).</p>
 </div>
 <div class="nc-card">
 <h3 id="weg-2-volledig-vervangen">Weg 2 — Volledig vervangen.</h3>
@@ -923,9 +923,9 @@ snelheid van handgeschreven C.</p>
 <pre><code>Dezelfde meting als op de techniek-pagina:
 
 ```text
-hot loop in Python     217 ms
-zelfde loop via NC      34 ms    (6,4×)
-in-process (dylib)      0,9 ms   (243×)
+fib(30) in Python        126,7 ms
+zelfde via NC-native     8,1 ms   (16×)
+in-process (dylib)       2,4 ms   (52×)
 ```
 
 Over 11 scenario's draait NoodleCore-code gemiddeld op 95,9% van de
@@ -1007,7 +1007,7 @@ De hele lijst staat op de <a href="../features/">taalfeatures-pagina</a>.</p>
       
         <script src="../js/playground.js"></script>
       
-        <script src="../js/home-race-v2.js"></script>
+        <script src="../js/home-race-v3.js"></script>
       
     
   </body>
