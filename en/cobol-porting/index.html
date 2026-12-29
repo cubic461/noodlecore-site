@@ -31,7 +31,7 @@
     
     
       
-        <title>COBOL → C - NoodleCore</title>
+        <title>Old code & Python - NoodleCore</title>
       
     
     
@@ -80,7 +80,7 @@
     <div data-md-component="skip">
       
         
-        <a href="#cobol-to-c-with-a-way-back" class="md-skip">
+        <a href="#old-code-and-python-to-noodlecore-with-a-way-back" class="md-skip">
           Skip to content
         </a>
       
@@ -115,7 +115,7 @@
         <div class="md-header__topic" data-md-component="header-topic">
           <span class="md-ellipsis">
             
-              COBOL → C
+              Old code & Python
             
           </span>
         </div>
@@ -410,7 +410,7 @@
   <span class="md-ellipsis">
     
   
-    COBOL → C
+    Old code & Python
   
 
     
@@ -428,7 +428,7 @@
   <span class="md-ellipsis">
     
   
-    COBOL → C
+    Old code & Python
   
 
     
@@ -487,10 +487,21 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#also-vb6-rpg-and-fortran" class="md-nav__link">
+  <a href="#also-fortran-visual-basic-6-and-rpg" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Also: VB6, RPG and Fortran
+        Also: Fortran, Visual Basic 6 and RPG
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#python-to-noodlecore-right-in-your-browser" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Python to NoodleCore, right in your browser
       
     </span>
   </a>
@@ -531,33 +542,6 @@
     
   
     Examples
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-    
-      
-      
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../vertaler/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Python → NoodleCore
   
 
     
@@ -819,10 +803,21 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#also-vb6-rpg-and-fortran" class="md-nav__link">
+  <a href="#also-fortran-visual-basic-6-and-rpg" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Also: VB6, RPG and Fortran
+        Also: Fortran, Visual Basic 6 and RPG
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#python-to-noodlecore-right-in-your-browser" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Python to NoodleCore, right in your browser
       
     </span>
   </a>
@@ -860,14 +855,15 @@
   
 
 
-<h1 id="cobol-to-c-with-a-way-back">COBOL to C, with a way back</h1>
+<h1 id="old-code-and-python-to-noodlecore-with-a-way-back">Old code and Python to NoodleCore, with a way back</h1>
 <blockquote>
 <p><em>Where they publish a press release, we publish the measurement.</em></p>
 </blockquote>
-<p>Modernize existing COBOL without a big-bang operation and without getting
-locked into a single vendor: NoodleCore translates COBOL into readable,
-compilable C — and translates back. The translation is tested and measured,
-not just promised.</p>
+<p>Modernize existing COBOL, Fortran, VB6 or RPG without a big-bang operation
+and without getting locked into a single vendor: NoodleCore translates
+into readable, compilable C, and translates back. Python belongs to the
+same trajectory: porting the slow parts of a Python project to NoodleCore.
+The translation is tested and measured, not just promised.</p>
 <h2 id="the-measurements">The measurements</h2>
 <table>
 <thead>
@@ -893,6 +889,10 @@ not just promised.</p>
 <td>Back-translation C → COBOL</td>
 <td>proven round-trip, not one-way traffic</td>
 </tr>
+<tr>
+<td>Slow Python parts to NC</td>
+<td>up to 3,000× faster, measured, not estimated</td>
+</tr>
 </tbody>
 </table>
 <h2 id="why-the-way-back-is-the-difference">Why the way back is the difference</h2>
@@ -909,10 +909,45 @@ sides, and are never tied to one vendor.</p>
 <li><strong>Rollout layer by layer.</strong> No big-bang operation; old and new run
    side by side for as long as needed.</li>
 </ol>
-<h2 id="also-vb6-rpg-and-fortran">Also: VB6, RPG and Fortran</h2>
-<p>The same approach for Visual Basic 6, RPG and Fortran: porting to NoodleCore
-and C while preserving business logic. And for Python teams: porting the
-slow parts to NC yields speedups up to 3,000×, measured, not estimated.</p>
+<h2 id="also-fortran-visual-basic-6-and-rpg">Also: Fortran, Visual Basic 6 and RPG</h2>
+<p>The same approach for Fortran, Visual Basic 6 and RPG: porting to
+NoodleCore and C while preserving business logic.</p>
+<h2 id="python-to-noodlecore-right-in-your-browser">Python to NoodleCore, right in your browser</h2>
+<p>Paste Python code and see the same code back as NoodleCore. Translation
+happens on our server; your code is <strong>not stored and not logged</strong>.
+This window only translates: it does not run your code and compiles
+nothing. The fixed examples load automatically; pick one to start.</p>
+<p>The limits are fixed and apply to everyone: at most <strong>100 lines</strong> and
+<strong>4 KB</strong> per translation, at most <strong>20 translations per day per IP</strong>, and
+a 2-second pause between translations. That keeps the window fairly
+usable for everyone, with no account or sign-in.</p>
+<ul>
+<li><strong>Permalink</strong>: the <em>Permalink</em> button puts your code in the address bar
+  (as encoded text, <code>#c=...</code>). Share that link; the code travels in the
+  link itself, not via the server.</li>
+<li><strong>Export</strong>: download the translated result as a <code>.nc</code> file and run it
+  locally with your own installation.</li>
+</ul>
+<p>You can also translate and run locally yourself: see <a href="../download/">Download</a>.</p>
+<div class="vertaler" data-vertaler>
+  <div class="vertaler-demos" role="tablist" aria-label="Examples"></div>
+  <label for="vertaler-in">Python code</label>
+  <textarea id="vertaler-in" rows="12" spellcheck="false" maxlength="4096"
+    placeholder="Paste Python code here, or pick an example above."></textarea>
+  <p class="vertaler-meta"><span class="vertaler-count">0 / 100 lines · 0 / 4096 bytes</span></p>
+  <div class="vertaler-actions">
+    <button type="button" class="vertaler-btn" data-action="translate">Translate to NoodleCore</button>
+    <button type="button" class="vertaler-btn" data-action="permalink">Permalink</button>
+    <button type="button" class="vertaler-btn" data-action="export" disabled>Export .nc</button>
+    <button type="button" class="vertaler-btn" data-action="copy" disabled>Copy result</button>
+  </div>
+  <p class="vertaler-status" role="status" aria-live="polite"></p>
+  <label for="vertaler-out">NoodleCore code</label>
+  <pre id="vertaler-out" tabindex="0"><code></code></pre>
+  <p class="vertaler-privacy">Privacy: your code is used only for the
+  translation and then discarded: no storage, no logging of the content.</p>
+</div>
+
 <h2 id="contact">Contact</h2>
 <p>A legacy codebase ready for modernization? Mail
 michael@noodlecore.io. The scan is free
