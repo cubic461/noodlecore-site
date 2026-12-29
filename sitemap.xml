@@ -43,13 +43,6 @@
         <xhtml:link rel="alternate" hreflang="en" href="https://noodlecore.io/en/features/"/>
     </url>
     <url>
-        <loc>https://noodlecore.io/geheugenveiligheid/</loc>
-        <lastmod>2026-12-29</lastmod>
-        <changefreq>daily</changefreq>
-        <xhtml:link rel="alternate" hreflang="nl" href="https://noodlecore.io/geheugenveiligheid/"/>
-        <xhtml:link rel="alternate" hreflang="en" href="https://noodlecore.io/en/geheugenveiligheid/"/>
-    </url>
-    <url>
         <loc>https://noodlecore.io/logo/</loc>
         <lastmod>2026-12-29</lastmod>
         <changefreq>daily</changefreq>
@@ -153,13 +146,6 @@
         <changefreq>daily</changefreq>
         <xhtml:link rel="alternate" hreflang="en" href="https://noodlecore.io/en/features/"/>
         <xhtml:link rel="alternate" hreflang="nl" href="https://noodlecore.io/features/"/>
-    </url>
-    <url>
-        <loc>https://noodlecore.io/en/geheugenveiligheid/</loc>
-        <lastmod>2026-12-29</lastmod>
-        <changefreq>daily</changefreq>
-        <xhtml:link rel="alternate" hreflang="en" href="https://noodlecore.io/en/geheugenveiligheid/"/>
-        <xhtml:link rel="alternate" hreflang="nl" href="https://noodlecore.io/geheugenveiligheid/"/>
     </url>
     <url>
         <loc>https://noodlecore.io/en/logo/</loc>

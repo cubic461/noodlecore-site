@@ -395,6 +395,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#product-3-noodlelinux-working-in-the-lab" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Product 3: NoodleLinux — WORKING (in the lab)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#noodledb-2030-the-database-of-the-future" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -439,33 +450,6 @@
     
   
     Language features
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-    
-      
-      
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../geheugenveiligheid/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Safe memory
   
 
     
@@ -824,6 +808,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#product-3-noodlelinux-working-in-the-lab" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Product 3: NoodleLinux — WORKING (in the lab)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#noodledb-2030-the-database-of-the-future" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -866,7 +861,7 @@
 
 
 <h1 id="products-services">Products &amp; services</h1>
-<p>Last verified against the repo and git: December 14, 2026. Every number on
+<p>Last verified against the repo and git: December 29, 2026. Every number on
 this site is measured (MEASURING = KNOWING). The labels mean: <strong>PRODUCTION</strong>
 is in daily use and proven, <strong>WORKING</strong> means it works but is less mature.</p>
 <h2 id="product-1-noodlecore-the-language-production">Product 1: NoodleCore, the language — PRODUCTION</h2>
@@ -996,6 +991,49 @@ model, without intermediate layers.</p>
 <li>PG compatibility tested against a PostgreSQL oracle: 128/128 regression
   tests.</li>
 </ul>
+<h2 id="product-3-noodlelinux-working-in-the-lab">Product 3: NoodleLinux — WORKING (in the lab)</h2>
+<p><strong>Your operating system becomes a database.</strong> Windows and Linux store your
+system as thousands of loose files. NoodleLinux takes a different
+approach: the system state lives as tables in NoodleDB, with one
+transaction log as the truth. Files, logs and installed software become
+queries. Recovery is not a repair: it is replaying a log.</p>
+<p>It runs on Linux, not next to it: the layer sits beneath the operating
+system, your existing software just works. Today it runs in the lab; it
+is not yet a product you install tomorrow.</p>
+<table>
+<thead>
+<tr>
+<th>What is already proven today</th>
+<th>Proof</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Files and system state as database tables, under full Linux</td>
+<td>the layer ran for 34 hours and 41 minutes in one stretch, memory stable; /proc, logs and package state queryable as SQL</td>
+</tr>
+<tr>
+<td>Recovery after a hard crash</td>
+<td>10/10 power-loss tests recovered bit-exact; kill -9: state intact, restart within one second</td>
+</tr>
+<tr>
+<td>Metadata (creating and removing directories)</td>
+<td>21× faster than APFS, the Mac's file system: 217,680 versus 10,387 operations per second</td>
+</tr>
+<tr>
+<td>File operations (walking, status lookups)</td>
+<td>92-93% of the layer's maximum throughput, zero gap inside the layer (November 12, 2026)</td>
+</tr>
+<tr>
+<td>Booting from the database</td>
+<td>~3 seconds</td>
+</tr>
+</tbody>
+</table>
+<p>Honest about the limits: reading large files (42-53 MB per second) and
+writing with guaranteed durability (~2.7× slower than the bare disk,
+because data is written before metadata). Classic Linux is still faster
+there today. We are improving this; we don't pretend it is done.</p>
 <h2 id="noodledb-2030-the-database-of-the-future">NoodleDB 2030: the database of the future</h2>
 <p><strong>Every database of today was once a vision. This one is on paper and gets
 built release by release.</strong> The full architecture document with 25 design
@@ -1063,7 +1101,7 @@ already proven and where the engine is going.</p>
 </tr>
 <tr>
 <td><strong>NoodleLinux</strong>: the database sinks beneath the operating system — the OS storage layer itself runs on the engine</td>
-<td>🔭 long-term line; first step (manageable Linux module) proven</td>
+<td>🔭 long-term line; first step (manageable Linux module) proven; today's lab state is in Product 3 above</td>
 </tr>
 </tbody>
 </table>

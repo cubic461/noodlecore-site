@@ -395,6 +395,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#product-3-noodlelinux-working-in-het-lab" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Product 3: NoodleLinux — WORKING (in het lab)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#noodledb-2030-de-database-van-de-toekomst" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -439,33 +450,6 @@
     
   
     Taalfeatures
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-    
-      
-      
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../geheugenveiligheid/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Veilig geheugen
   
 
     
@@ -824,6 +808,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#product-3-noodlelinux-working-in-het-lab" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Product 3: NoodleLinux — WORKING (in het lab)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#noodledb-2030-de-database-van-de-toekomst" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -866,7 +861,7 @@
 
 
 <h1 id="producten-diensten">Producten &amp; diensten</h1>
-<p>Laatst gecontroleerd tegen repo en git: 14 december 2026. Alle cijfers op deze
+<p>Laatst gecontroleerd tegen repo en git: 29 december 2026. Alle cijfers op deze
 site zijn gemeten (METEN = WETEN). De labels betekenen: <strong>PRODUCTION</strong> is
 dagelijks in gebruik en bewezen, <strong>WORKING</strong> betekent dat het werkt maar
 minder rijp is.</p>
@@ -995,6 +990,49 @@ het juiste model aan, zonder tussenlagen.</p>
   (count-edges tot 391× sneller, eq-text 9 tot 11× sneller).</li>
 <li>PG-compatibiliteit getest tegen een PostgreSQL-orakel: 128/128 regressietests.</li>
 </ul>
+<h2 id="product-3-noodlelinux-working-in-het-lab">Product 3: NoodleLinux — WORKING (in het lab)</h2>
+<p><strong>Uw besturingssysteem wordt een database.</strong> Windows en Linux bewaren uw
+systeem als duizenden losse bestanden. NoodleLinux pakt het anders aan:
+de systeemtoestand leeft als tabellen in NoodleDB, met één transactielog
+als waarheid. Bestanden, logs en geïnstalleerde software worden query's.
+Herstel is geen reparatie: het is het opnieuw afspelen van een logboek.</p>
+<p>Het draait óp Linux, niet ernaast: de tussenlaag zát onder het
+besturingssysteem, uw bestaande software werkt gewoon. Vandaag draait
+het in het lab; het is nog geen product dat u morgen installeert.</p>
+<table>
+<thead>
+<tr>
+<th>Wat er vandaag al bewezen is</th>
+<th>Bewijs</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Bestanden en systeemtoestand als database-tabellen, onder vol Linux</td>
+<td>de tussenlaag draaide 34 uur en 41 minuten aan één stuk, geheugen stabiel; /proc, logs en package-status als SQL bevraagbaar</td>
+</tr>
+<tr>
+<td>Herstel na harde crash</td>
+<td>10/10 stroomuitval-tests bit-exact terug; kill -9: staat intact, herstart binnen één seconde</td>
+</tr>
+<tr>
+<td>Metadata (mappen aanmaken en verwijderen)</td>
+<td>21× sneller dan APFS, het bestandssysteem van de Mac: 217.680 tegenover 10.387 handelingen per seconde</td>
+</tr>
+<tr>
+<td>Bestands-handelingen (doorlopen, status opvragen)</td>
+<td>92-93% van de maximale tussenlaag-doorvoer, nul-gap binnen de tussenlaag (12 november 2026)</td>
+</tr>
+<tr>
+<td>Opstarten vanuit de database</td>
+<td>~3 seconden</td>
+</tr>
+</tbody>
+</table>
+<p>Eerlijk over de grenzen: grote bestanden lezen (42-53 MB per seconde) en
+schrijven met gegarandeerde duurzaamheid (~2,7× trager dan de kale schijf,
+omdat data vóór metadata wordt weggeschreven). Daar is klassiek Linux
+vandaag nog sneller. Dit verbeteren we; we doen alsof het al klaar is niet.</p>
 <h2 id="noodledb-2030-de-database-van-de-toekomst">NoodleDB 2030: de database van de toekomst</h2>
 <p><strong>Elke database van vandaag was ooit een visie. Deze staat op papier en wordt
 per release gebouwd.</strong> Het volledige architectuurdocument met 25
@@ -1062,7 +1100,7 @@ al bewezen is en waar de engine heen gaat.</p>
 </tr>
 <tr>
 <td><strong>NoodleLinux</strong>: de database zakt af tot onder het besturingssysteem — de opslaglaag van het OS zelf draait op de eigen engine</td>
-<td>🔭 langetermijnlijn; eerste trede (beheerbare Linux-module) bewezen</td>
+<td>🔭 langetermijnlijn; eerste trede (beheerbare Linux-module) bewezen; de lab-stand van vandaag staat bij Product 3 hierboven</td>
 </tr>
 </tbody>
 </table>
