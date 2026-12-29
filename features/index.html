@@ -477,6 +477,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#zelf-herstel-in-de-motor" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Zelf-herstel in de motor
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#noodledb-in-de-standaardbibliotheek" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -536,7 +547,7 @@
   <span class="md-ellipsis">
     
   
-    Oude code & Python
+    Bestaande code
   
 
     
@@ -564,33 +575,6 @@
     
   
     Voorbeelden
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-    
-      
-      
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../zelfherstel/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Zelf-herstel
   
 
     
@@ -869,6 +853,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#zelf-herstel-in-de-motor" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Zelf-herstel in de motor
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#noodledb-in-de-standaardbibliotheek" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -1013,6 +1008,25 @@ Hieronder de hoogtepunten.</p>
 <p>Vuistregel: NoodleCore versnelt wat de <strong>tolk</strong> kost, de vertaling per regel
 en per iteratie. Wat al machine code is, of op de schijf of het netwerk
 wacht, kan geen enkele taal sneller maken.</p>
+<h2 id="zelf-herstel-in-de-motor">Zelf-herstel in de motor</h2>
+<p>De database-wereld brengt zelf-herstel steeds uit als cloud-dienst: een
+dienst die je huurt, per gebruik betaalt, en die alleen werkt voor data die
+bij die leverancier woont. NoodleDB heeft het zelf-herstel in de motor
+zelf, en elke stap is een meting:</p>
+<ul>
+<li><strong>Zelf indexeren aanleggen</strong>: herhaalt een querypatroon zich, dan legt
+  de engine zélf een index aan, meet voor en na, en draait de aanleg
+  terug als het niets oplevert. Resultaat op een echt patroon: de query
+  wordt <strong>5,3× sneller</strong> — of de index verdwijnt weer.</li>
+<li><strong>Zelf partitioneren</strong>: bij een herhaald bereikpatroon legt de engine
+  zélf partities aan. De scanfase wint <strong>1,70×</strong> (eind-tot-eind <strong>1,26×</strong>
+  door vaste verwerkingskosten), en zonder winst verdwijnen de partities
+  weer automatisch.</li>
+<li><strong>Zelf terugdraaien</strong> is de kern: elke optimalisatie bewijst eerst dat
+  ze oplevert, anders blijft ze niet.</li>
+</ul>
+<p>Geen abonnement, geen data die de deur uit moet: het herstel werkt
+overal waar de engine draait, ook volledig offline.</p>
 <h2 id="noodledb-in-de-standaardbibliotheek">NoodleDB in de standaardbibliotheek</h2>
 <ul>
 <li>Eén engine, vijf gezichten: relationeel, graph, vector, full-text, tijdreeksen.</li>

@@ -92,13 +92,6 @@
         <xhtml:link rel="alternate" hreflang="en" href="https://noodlecore.io/en/voorwaarden/"/>
     </url>
     <url>
-        <loc>https://noodlecore.io/zelfherstel/</loc>
-        <lastmod>2026-12-29</lastmod>
-        <changefreq>daily</changefreq>
-        <xhtml:link rel="alternate" hreflang="nl" href="https://noodlecore.io/zelfherstel/"/>
-        <xhtml:link rel="alternate" hreflang="en" href="https://noodlecore.io/en/zelfherstel/"/>
-    </url>
-    <url>
         <loc>https://noodlecore.io/en/</loc>
         <lastmod>2026-12-29</lastmod>
         <changefreq>daily</changefreq>
@@ -188,12 +181,5 @@
         <changefreq>daily</changefreq>
         <xhtml:link rel="alternate" hreflang="en" href="https://noodlecore.io/en/voorwaarden/"/>
         <xhtml:link rel="alternate" hreflang="nl" href="https://noodlecore.io/voorwaarden/"/>
-    </url>
-    <url>
-        <loc>https://noodlecore.io/en/zelfherstel/</loc>
-        <lastmod>2026-12-29</lastmod>
-        <changefreq>daily</changefreq>
-        <xhtml:link rel="alternate" hreflang="en" href="https://noodlecore.io/en/zelfherstel/"/>
-        <xhtml:link rel="alternate" hreflang="nl" href="https://noodlecore.io/zelfherstel/"/>
     </url>
 </urlset>

@@ -477,6 +477,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#self-healing-in-the-engine" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Self-healing in the engine
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#noodledb-in-the-standard-library" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -536,7 +547,7 @@
   <span class="md-ellipsis">
     
   
-    Old code & Python
+    Existing code
   
 
     
@@ -564,33 +575,6 @@
     
   
     Examples
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-    
-      
-      
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../zelfherstel/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Self-healing
   
 
     
@@ -869,6 +853,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#self-healing-in-the-engine" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Self-healing in the engine
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#noodledb-in-the-standard-library" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -1012,6 +1007,25 @@ These are the highlights.</p>
 <p>Rule of thumb: NoodleCore removes the <strong>interpreter tax</strong> — the translation
 per line and per iteration. What is already machine code, or waits on disk
 or network, no language can speed up.</p>
+<h2 id="self-healing-in-the-engine">Self-healing in the engine</h2>
+<p>The database world increasingly ships self-healing as a cloud service: a
+service you rent, pay for by usage, and that only works for data living
+with that vendor. NoodleDB has the self-healing in the engine itself, and
+every step is a measurement:</p>
+<ul>
+<li><strong>Automatic indexing</strong>: when a query pattern repeats, the engine creates
+  an index itself, measures before and after, and rolls it back if it
+  doesn't pay off. Result on a real pattern: the query becomes <strong>5.3×
+  faster</strong> — or the index is removed again.</li>
+<li><strong>Automatic partitioning</strong>: on a repeated range pattern the engine lays
+  out partitions itself. The scan phase gains <strong>1.70×</strong> (end-to-end
+  <strong>1.26×</strong> due to fixed parse/plan cost), and without a win the
+  partition map disappears again automatically.</li>
+<li><strong>Automatic rollback</strong> is the core: every optimization must prove its
+  gain before it stays.</li>
+</ul>
+<p>No subscription, no data that has to leave your building: the healing
+works everywhere the engine runs, fully offline included.</p>
 <h2 id="noodledb-in-the-standard-library">NoodleDB in the standard library</h2>
 <ul>
 <li>One engine, five faces: relational, graph, vector, full-text, time series.</li>
