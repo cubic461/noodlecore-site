@@ -732,10 +732,12 @@ generated C code is on average 4% faster than hand-written C.</p>
 tables in NoodleDB, with one transaction log as the truth. Files,
 logs and installed software become queries, and recovery is not a
 repair but replaying a log.</p>
-<p>Today it runs in the lab, not as a product you install tomorrow. What
-is already proven: 34 hours and 41 minutes of continuous running under
-full Linux with stable memory, 10/10 power-loss tests recovered
-bit-exact, restart within one second after kill -9, creating and
+<p>Today it runs in the lab, not as a product you install tomorrow. The
+maker uses it himself every day: his work laptop has been running
+NoodleLinux for months. What is already proven: 34 hours
+and 41 minutes of continuous running under full Linux with stable
+memory, 10/10 power-loss tests recovered bit-exact, restart within
+one second after kill -9, creating and
 removing directories 21× faster than APFS, and booting from the
 database in ~3 seconds. Classic Linux is still faster today on
 large-file I/O with guaranteed durability; that is being worked on.</p>
