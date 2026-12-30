@@ -16,7 +16,7 @@
         <link rel="prev" href="../">
       
       
-        <link rel="next" href="../features/">
+        <link rel="next" href="../noodledb/">
       
       
         
@@ -442,6 +442,33 @@
   
   
     <li class="md-nav__item">
+      <a href="../noodledb/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    NoodleDB
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../features/" class="md-nav__link">
         
   
@@ -710,7 +737,10 @@ measured engines (100,000 rows, all engines the same day, 10 November
 2026): 11 of the 12 query classes won against PostgreSQL, SQLite and
 DuckDB; only bulk insert leaves SQLite a 1.4× lead. On the
 1-million-row analytics suite NoodleDB wins all 16 query classes
-against SQLite.</p>
+against SQLite. And on the heaviest test, the TPC-H suite of 22
+analytical questions, NoodleDB is faster than DuckDB, the fastest
+database in this comparison, on three questions: by 13%, 34% and 17%.</p>
+<p>NoodleDB now has its own page: <a href="../noodledb/">NoodleDB</a>.</p>
 <p>Relational, graph, vector, full-text, time-series and key-value are
 storage models inside the same engine. The complete engine is written
 in NoodleCore itself. PG compatibility is tested against a PostgreSQL
