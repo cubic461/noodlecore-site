@@ -311,7 +311,7 @@
   font-size: 0.82rem;
   font-weight: 550;
   letter-spacing: 0.01em;
-  color: rgba(0, 0, 0, 0.55);
+  color: var(--nc-text-2);
   margin: 0 0 0.8rem;
 }
 .nc-race-win {
@@ -515,7 +515,7 @@
   display: block;
   margin: 0.7rem 0 0;
   font-size: 0.78rem;
-  color: rgba(0, 0, 0, 0.5);
+  color: var(--nc-text-2);
 }
 @media (max-width: 640px) {
   .nc-race-cols {
