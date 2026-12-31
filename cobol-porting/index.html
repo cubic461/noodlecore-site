@@ -6,7 +6,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="Easy as Python, fast as C. Zelf-compilerende taal met ingebouwde database — bewezen met fixed-point test.">
+        <meta name="description" content="NoodleCore is een programmeertaal: snel als C, zo eenvoudig als Python, met de database er al bij. Zelf-compilerend, lokaal, je code blijft van jou.">
       
       
       
@@ -798,9 +798,12 @@ kanten, en hangt nergens aan één leverancier.</p>
 <p>Dezelfde aanpak voor Fortran, Visual Basic 6 en RPG: porten naar
 NoodleCore en C met behoud van bedrijfslogica.</p>
 <h2 id="python-noodlecore">Python → NoodleCore</h2>
-<p>Ook Python-projecten horen in dit traject: de trage delen porten naar
-NoodleCore levert tot <strong>3.000× snelheidswinst</strong> op, gemeten, geen
-schatting. Voor teams die zelf willen zien hoe zo'n vertaling eruitziet,
+<p>Ook Python-projecten horen in dit traject: porteer de trage delen naar
+NoodleCore en houd de rest in Python. Voor trage regels-code (loop-sommen,
+rekenlussen) is de géméten winst 14-52×; de uitschieter naar
+<strong>3.000×</strong> komt uit één specifieke test: een kind-budget over de grens
+(C→NC), waar de C-versie per aanroep extra overhead betaalt. Welke test
+welke winst geeft, staat per benchmark in de tabellen. Voor teams die zelf willen zien hoe zo'n vertaling eruitziet,
 laten we op verzoek een vertaald voorbeeld zien van uw eigen code.</p>
 <p>Lokaal zelf vertalen en draaien kan ook: zie <a href="../download/">Downloaden</a>.</p>
 <h2 id="contact">Contact</h2>

@@ -1,0 +1,4 @@
+Contact: mailto:nc_support@noodlecore.io
+Expires: 2027-12-31T23:00:00Z
+Preferred-Languages: nl, en
+Canonical: https://noodlecore.io/.well-known/security.txt

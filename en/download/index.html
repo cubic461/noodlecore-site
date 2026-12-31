@@ -6,7 +6,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="Easy as Python, fast as C. Zelf-compilerende taal met ingebouwde database — bewezen met fixed-point test.">
+        <meta name="description" content="NoodleCore is een programmeertaal: snel als C, zo eenvoudig als Python, met de database er al bij. Zelf-compilerend, lokaal, je code blijft van jou.">
       
       
       
@@ -1111,8 +1111,12 @@ switched back to 1.1.0 with a single command, both versions still on disk.</p>
 <li>Unpack the zip into a folder, for example <code>Downloads\NoodleCore</code>.</li>
 <li>Open PowerShell in that folder and run:</li>
 </ol>
-<p><code>powershell
-   powershell -ExecutionPolicy Bypass -File .\install.ps1</code></p>
+<p>```powershell
+   powershell -ExecutionPolicy Bypass -File .\install.ps1</p>
+<p><em>Running the script locally is your own responsibility — the SHA-256
+   checksums of all downloads are listed with the <a href="https://github.com/cubic461/NoodleCore-Public/releases">releases</a>
+   ("Assets" tab).</em>
+   ```</p>
 <p>The installer finds the newest Python 3.11+ by itself (otherwise it opens
 the Python download page), installs to <code>C:\NoodleCore</code> (adjustable with
 <code>-InstallDir</code>) and runs a selftest: the version check plus compiling and
