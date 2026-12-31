@@ -186,6 +186,7 @@
   --nc-text: #f5f5f7;
   --nc-text-2: #a1a1a6;
   --nc-border: rgba(255, 255, 255, 0.1);
+  --nc-green: #30d158;
 }
 
 
@@ -551,3 +552,44 @@
 
 /* Rechter inhoudsopgave (TOC) site-breed verbergen (Michael 28dec) */
 .md-sidebar--secondary { display: none !important; }
+
+/* Platform-stack (producten-pagina): onderdeel-kaarten met status-badge */
+.nc-platform {
+  margin: 1.5rem 0;
+}
+.nc-layer {
+  background: var(--nc-card);
+  border: 1px solid var(--nc-border);
+  border-left: 3px solid var(--nc-accent);
+  border-radius: 14px;
+  padding: 1.1rem 1.35rem 1.2rem;
+  margin: 0 0 0.9rem;
+}
+.nc-layer h3 {
+  margin: 0 0 0.4rem;
+}
+.nc-status {
+  display: inline-block;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  border-radius: 999px;
+  padding: 0.16rem 0.7rem;
+  margin: 0.15rem 0 0.65rem;
+}
+.nc-status-beschikbaar {
+  color: var(--nc-green);
+  background: color-mix(in srgb, var(--nc-green) 12%, transparent);
+  border: 1px solid color-mix(in srgb, var(--nc-green) 40%, transparent);
+}
+.nc-status-lab {
+  color: var(--nc-text-2);
+  background: color-mix(in srgb, var(--nc-text-2) 12%, transparent);
+  border: 1px solid color-mix(in srgb, var(--nc-text-2) 40%, transparent);
+}
+.nc-status-dienst {
+  color: var(--nc-accent);
+  background: color-mix(in srgb, var(--nc-accent) 12%, transparent);
+  border: 1px solid color-mix(in srgb, var(--nc-accent) 40%, transparent);
+}

@@ -373,21 +373,10 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#noodledb" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        NoodleDB
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
   <a href="#noodlecore-the-language" class="md-nav__link">
     <span class="md-ellipsis">
       
-        NoodleCore, the language
+        NoodleCore — the language
       
     </span>
   </a>
@@ -395,10 +384,32 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#noodlelinux" class="md-nav__link">
+  <a href="#noodledb-the-database" class="md-nav__link">
     <span class="md-ellipsis">
       
-        NoodleLinux
+        NoodleDB — the database
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#noodlelinux-the-operating-system" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        NoodleLinux — the operating system
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#legacy-porting-the-service" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Legacy porting — the service
       
     </span>
   </a>
@@ -410,17 +421,6 @@
     <span class="md-ellipsis">
       
         The road to 2030
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#legacy-porting" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Legacy porting
       
     </span>
   </a>
@@ -678,21 +678,10 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#noodledb" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        NoodleDB
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
   <a href="#noodlecore-the-language" class="md-nav__link">
     <span class="md-ellipsis">
       
-        NoodleCore, the language
+        NoodleCore — the language
       
     </span>
   </a>
@@ -700,10 +689,32 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#noodlelinux" class="md-nav__link">
+  <a href="#noodledb-the-database" class="md-nav__link">
     <span class="md-ellipsis">
       
-        NoodleLinux
+        NoodleDB — the database
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#noodlelinux-the-operating-system" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        NoodleLinux — the operating system
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#legacy-porting-the-service" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Legacy porting — the service
       
     </span>
   </a>
@@ -715,17 +726,6 @@
     <span class="md-ellipsis">
       
         The road to 2030
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#legacy-porting" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Legacy porting
       
     </span>
   </a>
@@ -753,12 +753,28 @@
 
 
 <h1 id="products-services">Products &amp; services</h1>
-<p><strong>Your database gets a say, whichever one you run.</strong>
-NoodleDB runs next to your current database and grows into it
-gradually. Applications on PostgreSQL and MySQL connect without
-changing your code; data from SQLite, PostgreSQL and MySQL imports
-with a single command.</p>
-<h2 id="noodledb">NoodleDB</h2>
+<div class="nc-hero-copy">
+<p><strong>Four parts, one alignment.</strong> The language, the database, the runtime
+and the operating system share one design and one maker. What you read
+below is per part what exists today — and in which state.</p>
+</div>
+<div class="nc-platform">
+<div class="nc-layer">
+<h3 id="noodlecore-the-language">NoodleCore — the language</h3>
+<p><span class="nc-status nc-status-beschikbaar">Available</span></p>
+<p>One language, two backends: NoodleCore compiles to C and to LLVM,
+bit-exact identical. Since May 2026 the compiler compiles itself —
+the criterion GCC is held to. Across eleven measured scenarios the
+generated C code is on average 4% faster than hand-written C.
+Installation in one minute via the <a href="/en/download/">download</a> page.</p>
+</div>
+<div class="nc-layer">
+<h3 id="noodledb-the-database">NoodleDB — the database</h3>
+<p><span class="nc-status nc-status-beschikbaar">Included</span></p>
+<p>Your database gets a say, whichever one you run. NoodleDB runs next to
+your current database and grows into it gradually: applications on
+PostgreSQL and MySQL connect without changing your code; data from
+SQLite, PostgreSQL and MySQL imports with a single command.</p>
 <p>On our benchmark matrix NoodleDB is today the fastest of the four
 measured engines (100,000 rows, all engines the same day, 10 November
 2026): 11 of the 12 query classes won against PostgreSQL, SQLite and
@@ -767,7 +783,6 @@ DuckDB; only bulk insert leaves SQLite a 1.4× lead. On the
 against SQLite. And on the heaviest test, the TPC-H suite of 22
 analytical questions, NoodleDB is faster than DuckDB, the fastest
 database in this comparison, on three questions: by 13%, 34% and 17%.</p>
-<p>NoodleDB now has its own page: <a href="../noodledb/">NoodleDB</a>.</p>
 <p>Relational, graph, vector, full-text, time-series and key-value are
 storage models inside the same engine. The complete engine is written
 in NoodleCore itself. PG compatibility is tested against a PostgreSQL
@@ -775,29 +790,48 @@ oracle (128/128 regression tests), crash durability is proven at
 SQLite's level (10/10 kill scenarios recovered bit-exact, 1,000
 consecutive crash-recovery cycles 100% correct) and taking over
 existing data is proven on 190,267 rows of production data.</p>
-<p>More numbers: <a href="../techniek/">technical specifications</a> and
-<a href="../voorbeelden/">examples</a>.</p>
-<h2 id="noodlecore-the-language">NoodleCore, the language</h2>
-<p>One language, two backends: NoodleCore compiles to C and to LLVM,
-bit-exact identical. Since May 2026 the compiler compiles itself —
-the criterion GCC is held to. Across eleven measured scenarios the
-generated C code is on average 4% faster than hand-written C.</p>
-<p>What the language can do, with the measurements that carry it:
-<a href="../features/">features</a>.</p>
-<h2 id="noodlelinux">NoodleLinux</h2>
+<p>NoodleDB has its own page: <a href="../noodledb/">NoodleDB</a>. More numbers:
+<a href="../techniek/">technical specifications</a> and
+<a href="../voorbeelden/">examples</a>. The engine is included with the
+language. Business migrations run through a pilot: free scan, green or
+you pay nothing. Interested? Email michael@noodlecore.io.</p>
+</div>
+<div class="nc-layer">
+<h3 id="noodlelinux-the-operating-system">NoodleLinux — the operating system</h3>
+<p><span class="nc-status nc-status-lab">Lab</span></p>
 <p>Your operating system becomes a database: the system state lives as
 tables in NoodleDB, with one transaction log as the truth. Files,
 logs and installed software become queries, and recovery is not a
 repair but replaying a log.</p>
 <p>Today it runs in the lab, not as a product you install tomorrow. The
 maker uses it himself every day: his work laptop has been running
-NoodleLinux for months. What is already proven: 34 hours
-and 41 minutes of continuous running under full Linux with stable
-memory, 10/10 power-loss tests recovered bit-exact, restart within
-one second after kill -9, creating and
-removing directories 21× faster than APFS, and booting from the
+NoodleLinux for months. What is already proven: 34 hours and
+41 minutes of continuous running under full Linux with stable memory,
+10/10 crash tests recovered bit-exact (hard machine resets and
+aborted software), restart within one second after kill -9, creating
+and removing directories 21× faster than APFS, and booting from the
 database in ~3 seconds. Classic Linux is still faster today on
 large-file I/O with guaranteed durability; that is being worked on.</p>
+</div>
+</div>
+<div class="nc-platform">
+<div class="nc-layer">
+<h3 id="legacy-porting-the-service">Legacy porting — the service</h3>
+<p><span class="nc-status nc-status-dienst">Service</span></p>
+<p>We turn your existing source code into readable, compilable C,
+forward and back, with proof instead of promises:</p>
+<ul>
+<li><strong>COBOL</strong> — NIST suite 459/459 passed; bank demo bit-exact identical
+  to GnuCOBOL. See <a href="/en/cobol-porting/">COBOL porting</a>.</li>
+<li><strong>VB6, RPG and Fortran</strong> — preserving business logic.</li>
+<li><strong>Slow Python parts</strong> — arithmetic work up to 52× faster, measured
+  on identical work (fib(30), CPython 3.15.3, 28 December 2026).</li>
+</ul>
+<p>How we work: a free scan, then a pilot that must be green or you pay
+nothing, then rollout layer by layer. More on
+<a href="/en/cobol-porting/">COBOL porting</a> or email michael@noodlecore.io.</p>
+</div>
+</div>
 <h2 id="the-road-to-2030">The road to 2030</h2>
 <p>Every database of today was once a vision. This one is on paper and
 gets built release by release. What is already proven, each with its
@@ -828,19 +862,6 @@ own measurement:</p>
 </ul>
 <p>What is not finished yet is simply stated as such. Every release that
 takes the next step arrives with its own measurement.</p>
-<h2 id="legacy-porting">Legacy porting</h2>
-<p>We turn your existing source code into readable, compilable C,
-forward and back, with proof instead of promises:</p>
-<ul>
-<li><strong>COBOL</strong> — NIST suite 459/459 passed; bank demo bit-exact identical
-  to GnuCOBOL. See <a href="../cobol-porting/">COBOL porting</a>.</li>
-<li><strong>VB6, RPG and Fortran</strong> — preserving business logic.</li>
-<li><strong>Slow Python parts</strong> — arithmetic work up to 52× faster, measured
-  on identical work (fib(30), CPython 3.15.3, 28 December 2026).</li>
-</ul>
-<p>How we work: a free scan, then a pilot that must be green or you pay
-nothing, then rollout layer by layer. More on
-<a href="../cobol-porting/">COBOL porting</a> or email michael@noodlecore.io.</p>
 
 
 

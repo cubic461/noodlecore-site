@@ -373,21 +373,10 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#noodledb" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        NoodleDB
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
   <a href="#noodlecore-de-taal" class="md-nav__link">
     <span class="md-ellipsis">
       
-        NoodleCore, de taal
+        NoodleCore — de taal
       
     </span>
   </a>
@@ -395,10 +384,32 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#noodlelinux" class="md-nav__link">
+  <a href="#noodledb-de-database" class="md-nav__link">
     <span class="md-ellipsis">
       
-        NoodleLinux
+        NoodleDB — de database
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#noodlelinux-het-besturingssysteem" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        NoodleLinux — het besturingssysteem
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#legacy-porten-de-dienst" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Legacy-porten — de dienst
       
     </span>
   </a>
@@ -410,17 +421,6 @@
     <span class="md-ellipsis">
       
         De lijn naar 2030
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#legacy-porten" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Legacy-porten
       
     </span>
   </a>
@@ -678,21 +678,10 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#noodledb" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        NoodleDB
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
   <a href="#noodlecore-de-taal" class="md-nav__link">
     <span class="md-ellipsis">
       
-        NoodleCore, de taal
+        NoodleCore — de taal
       
     </span>
   </a>
@@ -700,10 +689,32 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#noodlelinux" class="md-nav__link">
+  <a href="#noodledb-de-database" class="md-nav__link">
     <span class="md-ellipsis">
       
-        NoodleLinux
+        NoodleDB — de database
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#noodlelinux-het-besturingssysteem" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        NoodleLinux — het besturingssysteem
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#legacy-porten-de-dienst" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Legacy-porten — de dienst
       
     </span>
   </a>
@@ -715,17 +726,6 @@
     <span class="md-ellipsis">
       
         De lijn naar 2030
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#legacy-porten" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Legacy-porten
       
     </span>
   </a>
@@ -753,11 +753,29 @@
 
 
 <h1 id="producten-diensten">Producten &amp; diensten</h1>
-<p><strong>Uw database praat mee, welke u ook draait.</strong>
-NoodleDB draait naast uw huidige database en groeit er langzaam in.
-Applicaties op PostgreSQL en MySQL verbinden zonder code aan te passen;
-data uit SQLite, PostgreSQL en MySQL importeert u met één commando.</p>
-<h2 id="noodledb">NoodleDB</h2>
+<div class="nc-hero-copy">
+<p><strong>Vier onderdelen, één afstemming.</strong> De taal, de database, de runtime
+en het besturingssysteem delen één ontwerp en één maker. Wat u hieronder
+leest, is per onderdeel wat er vandaag staat — en in welke staat.</p>
+</div>
+<div class="nc-platform">
+<div class="nc-layer">
+<h3 id="noodlecore-de-taal">NoodleCore — de taal</h3>
+<p><span class="nc-status nc-status-beschikbaar">Beschikbaar</span></p>
+<p>Eén taal, twee backends: NoodleCore compileert naar C én naar LLVM,
+bit-exact aan elkaar gelijk. Sinds mei 2026 compileert de compiler
+zichzelf — het criterium waaraan GCC moet voldoen. Over elf gemeten
+scenario's is de gegenereerde C-code gemiddeld 4% sneller dan
+handgeschreven C. Installatie in één minuut via de
+<a href="/download/">download</a>-pagina.</p>
+</div>
+<div class="nc-layer">
+<h3 id="noodledb-de-database">NoodleDB — de database</h3>
+<p><span class="nc-status nc-status-beschikbaar">Inbegrepen</span></p>
+<p>Uw database praat mee, welke u ook draait. NoodleDB draait naast uw
+huidige database en groeit er langzaam in: applicaties op PostgreSQL
+en MySQL verbinden zonder code aan te passen; data uit SQLite,
+PostgreSQL en MySQL importeert u met één commando.</p>
 <p>Op de eigen benchmark-matrix is NoodleDB vandaag de snelste van de vier
 gemeten engines (100.000 rijen, alle engines dezelfde dag,
 10 november 2026): 11 van de 12 queryklassen gewonnen van PostgreSQL,
@@ -765,38 +783,58 @@ SQLite en DuckDB; alleen bulk-invoer laat SQLite 1,4× voorsprong. Op de
 analytics-suite van 1 miljoen rijen wint NoodleDB alle 16 queryklassen
 van SQLite. En op de zwaarste proef, de TPC-H-suite van 22 analytische
 vragen, is NoodleDB op drie vragen sneller dan DuckDB, de snelste
-database in deze vergelijking: met 13%, 34% en 17%.</p>
-<p>NoodleDB heeft een eigen pagina gekregen: <a href="../noodledb/">NoodleDB</a>.</p>
-<p>Relatie, graaf, vector, full-text, tijdreeks en key-value zijn
-opslagmodellen ín dezelfde engine. De volledige engine is geschreven in
-NoodleCore zelf. De PG-compatibiliteit is getest tegen een
-PostgreSQL-orakel (128/128 regressietests), crash-bestendigheid is
-bewezen op SQLite-niveau (10/10 kill-scenario's bit-exact hersteld,
-1.000 crash-herstelcycli op rij 100% correct) en overname van bestaande
-data is bewezen op 190.267 rijen productiedata.</p>
-<p>Meer cijfers: <a href="../techniek/">techniek</a> en <a href="../voorbeelden/">voorbeelden</a>.</p>
-<h2 id="noodlecore-de-taal">NoodleCore, de taal</h2>
-<p>Eén taal, twee backends: NoodleCore compileert naar C én naar LLVM,
-bit-exact aan elkaar gelijk. Sinds mei 2026 compileert de compiler
-zichzelf — het criterium waaraan GCC moet voldoen. Over elf gemeten
-scenario's is de gegenereerde C-code gemiddeld 4% sneller dan
-handgeschreven C.</p>
-<p>Wat de taal kan, staat met de bijbehorende metingen op
-<a href="../features/">features</a>.</p>
-<h2 id="noodlelinux">NoodleLinux</h2>
+database in deze vergelijking: met 13%, 34% en 17%.
+PG-compatibiliteit getest tegen een PostgreSQL-orakel
+(128/128 regressietests), crash-bestendigheid bewezen op SQLite-niveau
+(10/10 kill-scenario's bit-exact hersteld, 1.000 crash-herstelcycli op
+rij 100% correct) en overname van bestaande data bewezen op 190.267
+rijen productiedata.</p>
+<p>De engine is geschreven in NoodleCore zelf en zit inbegrepen bij de
+taal. NoodleDB heeft een eigen pagina: <a href="../noodledb/">NoodleDB</a>.
+Meer cijfers: <a href="../techniek/">techniek</a> en <a href="../voorbeelden/">voorbeelden</a>.
+Zakelijke migraties lopen via een pilot: gratis scan, groen of
+u betaalt niets. Interesse? Mail naar
+<a href="mailto:michael@noodlecore.io">michael@noodlecore.io</a>.</p>
+</div>
+<div class="nc-layer">
+<h3 id="noodlelinux-het-besturingssysteem">NoodleLinux — het besturingssysteem</h3>
+<p><span class="nc-status nc-status-lab">Lab</span></p>
 <p>Uw besturingssysteem wordt een database: de systeemtoestand leeft als
 tabellen in NoodleDB, met één transactielog als waarheid. Bestanden,
 logs en geïnstalleerde software worden query's, en herstel is geen
 reparatie maar het opnieuw afspelen van een logboek.</p>
 <p>Vandaag draait het in het lab, niet als product dat u morgen
-installeert. De maker gebruikt het zelf elke dag: zijn werklaptop draait
-al maanden op NoodleLinux. Wat al bewezen is: 34 uur en 41 minuten
-aan één stuk onder vol Linux met stabiel geheugen, 10/10
-stroomuitval-tests bit-exact terug, herstart binnen één seconde
-na kill -9, mappen aanmaken en
-verwijderen 21× sneller dan APFS, en opstarten vanuit de database in
-~3 seconden. Klassiek Linux is vandaag nog sneller in groot
-bestands-I/O met gegarandeerde duurzaamheid; daaraan wordt gewerkt.</p>
+installeert. De maker gebruikt het zelf elke dag: zijn werklaptop
+draait al maanden op NoodleLinux. Wat al bewezen is: 34 uur en
+41 minuten aan één stuk onder vol Linux met stabiel geheugen, 10/10
+crash-tests bit-exact terug (harde machine-herstart én afgebroken
+software), herstart binnen één seconde na
+kill -9, mappen aanmaken en verwijderen 21× sneller dan APFS, en
+opstarten vanuit de database in ~3 seconden. Klassiek Linux is
+vandaag nog sneller in groot bestands-I/O met gegarandeerde
+duurzaamheid; daaraan wordt gewerkt.</p>
+</div>
+</div>
+<div class="nc-platform">
+<div class="nc-layer">
+<h3 id="legacy-porten-de-dienst">Legacy-porten — de dienst</h3>
+<p><span class="nc-status nc-status-dienst">Dienst</span></p>
+<p>Wij zetten uw bestaande broncode om naar leesbare, compileerbare C,
+heen én terug, met bewijs in plaats van beloften:</p>
+<ul>
+<li><strong>COBOL</strong> — NIST-suite 459/459 geslaagd; bank-demo bit-exact gelijk
+  aan GnuCOBOL. Zie <a href="/cobol-porting/">cobol-porting</a>.</li>
+<li><strong>VB6, RPG en Fortran</strong> — met behoud van bedrijfslogica.</li>
+<li><strong>Trage Python-onderdelen</strong> — rekenwerk 14-52× sneller (fib 52×,
+  loop 35,7×, matrix 49×), gemeten op gelijk werk (fib(30),
+  CPython 3.15.3, 28 december 2026).</li>
+</ul>
+<p>Zo werken we: gratis scan, dan een pilot die groen moet zijn of u
+betaalt niets, dan uitrol laag voor laag. Meer op
+<a href="/cobol-porting/">cobol-porting</a> of mail naar
+<a href="mailto:michael@noodlecore.io">michael@noodlecore.io</a>.</p>
+</div>
+</div>
 <h2 id="de-lijn-naar-2030">De lijn naar 2030</h2>
 <p>Elke database van vandaag was ooit een visie. Deze staat op papier en
 wordt per release gebouwd. Wat al bewezen is, elk met zijn eigen meting:</p>
@@ -816,7 +854,7 @@ wordt per release gebouwd. Wat al bewezen is, elk met zijn eigen meting:</p>
 <li><strong>Adaptive storage</strong> — data krijgt zelf het juiste opslagmodel
   (B-tree, kolom, koud, vectorindex).</li>
 <li><strong>AI-native</strong> — VECTOR en TENSOR als native datatypes; tensor-data
-  zero-copy lezen (HNSW-vector al in productie).</li>
+  zero-copy lezen (HNSW-vectorindex al in productie).</li>
 <li><strong>Time travel</strong> — queries in de verleden tijd (AS OF), geschiedenis
   per tabel aan of uit.</li>
 <li><strong>NoodleLinux</strong> — de engine zakt af tot onder het besturingssysteem;
@@ -824,20 +862,6 @@ wordt per release gebouwd. Wat al bewezen is, elk met zijn eigen meting:</p>
 </ul>
 <p>Wat nog niet klaar is, staat er gewoon bij. Elke release die een
 volgende stap zet, komt met zijn eigen meting.</p>
-<h2 id="legacy-porten">Legacy-porten</h2>
-<p>Wij zetten uw bestaande broncode om naar leesbare, compileerbare C,
-heen én terug, met bewijs in plaats van beloften:</p>
-<ul>
-<li><strong>COBOL</strong> — NIST-suite 459/459 geslaagd; bank-demo bit-exact gelijk
-  aan GnuCOBOL. Zie <a href="../cobol-porting/">cobol-porting</a>.</li>
-<li><strong>VB6, RPG en Fortran</strong> — met behoud van bedrijfslogica.</li>
-<li><strong>Trage Python-onderdelen</strong> — rekenwerk 14-52× sneller (fib 52×, loop
-  35,7×, matrix 49×), gemeten op
-  gelijk werk (fib(30), CPython 3.15.3, 28 december 2026).</li>
-</ul>
-<p>Zo werken we: gratis scan, dan een pilot die groen moet zijn of u
-betaalt niets, dan uitrol laag voor laag. Meer op
-<a href="../cobol-porting/">cobol-porting</a> of mail naar michael@noodlecore.io.</p>
 
 
 
