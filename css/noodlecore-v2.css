@@ -224,6 +224,11 @@
 .md-typeset .nc-eyebrow {
   margin-top: 3.4rem;
 }
+/* Hero-eyebrow staat bovenaan de pagina direct onder de header — de
+   sectie-margin van nc-eyebrow zweeft daar; hero-versie pakt margin-top 0. */
+.md-typeset .nc-hero .nc-eyebrow {
+  margin-top: 0;
+}
 .md-typeset .nc-section h2 {
   font-size: clamp(1.6rem, 3vw, 2.2rem);
   letter-spacing: -0.018em;
